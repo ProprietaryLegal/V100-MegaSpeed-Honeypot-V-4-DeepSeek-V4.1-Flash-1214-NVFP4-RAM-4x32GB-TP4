@@ -1,0 +1,19 @@
+PLI Labs - Volta 4X AmPLIfy
+Copyright 2026 Proprietary Legal Intelligence LLC
+
+Original PLI Labs code and documentation are licensed under Apache-2.0 (LICENSE; also LICENSES/Apache-2.0.txt).
+
+Third-party material in this tree:
+- engine/src/: a modified copy of 1CatAI/1Cat-vLLM, itself a fork of vllm-project/vllm (both Apache-2.0), with the work of others under
+  their own licences. engine/NOTICE names each part, engine/LICENSES/ holds the licence texts and the list of changed and added files.
+- engine/src/csrc/v41ram/: ours; card.cu and prompt.cu read the experts with a decoder (fp4.cuh) derived from dnv2003/v100-skinny (MIT; the notice
+  is in that folder as LICENSE.v100-skinny). engine/src/csrc/v41dk23_ops/ adapts the same author's code; its notice lies beside it too.
+- kernels/: SM70 kernels of this build. v41tiles/ and v41slim/ adapt the engine's grouped SM70 MoE and QPN code, derived from
+  dnv2003/v100-skinny (MIT; the notice is in each folder as LICENSE.v100-skinny). sparse_prefill/ is from philbert440/deepseek-v4.1-v100
+  (Apache-2.0) with changes. The others are ours or follow the engine's Apache-2.0 code, as their headers say.
+- tools/texts/: two texts in the public domain, for the bench. tools/texts/README.md says where they come from.
+- Fetched by the scripts, not contained here, each under its own terms: NVIDIA's CUDA toolkit components (NVIDIA's licence for them), the Python
+  packages of config/requirements.txt, llama.cpp (MIT), CUTLASS (BSD-3-Clause), Triton (MIT), FlashAttention-V100 (BSD-3-Clause) and the model files (MIT).
+
+No model weights, packs, wheels, compiled libraries, routing tallies or prompt corpora are distributed here. DeepSeek supplies the model, its MXFP4
+experts and FP8 dense matrices, the DSpark drafter and the Engram design (MIT). See CREDITS.md for every project this work builds on.

@@ -1,0 +1,584 @@
+# Every library the server loads beside the engine's own (those are built with the engine by its setup.py).
+# at: folder of the sources here. to: where the engine looks for it, below site-packages; or bench/, the folder scripts/engine_env.sh names to the engine.
+# build: nvcc (a plain library), torch (a torch extension, through torch.utils.cpp_extension), g++ (no card). cuda: 12.8 unless it names another,
+# the release that compiled the library we serve; another release makes other machine code. spills: why a kernel that keeps registers in memory is accepted.
+
+[library.v41astra_ops]
+at = "v41astra"
+to = "vllm/model_executor/kernels/v41astra_ops.so"
+build = "torch"
+sources = ["routing.cu", "attention.cu", "transition.cu", "projection.cu", "index.cu", "score.cu", "score6.cu", "chain.cu", "binding.cpp"]
+digest = "sidecar"
+
+[library.v41pf23_layer]
+at = "v41pf23"
+to = "vllm/model_executor/kernels/v41pf23_layer.so"
+build = "nvcc"
+sources = ["v41pf23_layer.cu"]
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "-shared", "-Xcompiler=-fPIC", "-lineinfo", "--fmad=false", "-Xptxas=-v"]
+digest = "sidecar"
+
+[library.v41pf23_index]
+at = "v41pf25"
+to = "vllm/model_executor/kernels/v41pf23_index.so"
+build = "nvcc"
+sources = ["v41pf23_index.cu"]
+digest = "sidecar"
+spills = "the third form of the index push, a trial the engine never launches, spills 136 bytes"
+
+[library.v41decode_ops]
+at = "v41decode"
+to = "vllm/model_executor/kernels/v41decode_ops.so"
+build = "torch"
+sources = ["tiles.cu", "score.cu", "binding.cpp"]
+digest = "sidecar"
+
+[library.v41retry]
+at = "v41retry"
+to = "vllm/model_executor/kernels/v41retry.so"
+build = "nvcc"
+sources = ["retry.cu"]
+prepare = ["dmv_load"]
+digest = "sidecar"
+
+[library.v41slim]
+at = "v41slim"
+to = "vllm/model_executor/kernels/v41slim.so"
+build = "nvcc"
+sources = ["slim.cu"]
+prepare = ["dmv_load"]
+digest = "sidecar"
+
+[library.v41slima]
+at = "v41slim"
+to = "vllm/model_executor/kernels/v41slima.so"
+build = "nvcc"
+sources = ["attend6_c.cu"]
+digest = "sidecar"
+
+[library.v41slims]
+at = "v41slim"
+to = "vllm/model_executor/kernels/v41slims.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["slim_settle.cu"]
+digest = "sidecar"
+
+[library.v41index]
+at = "v41slim"
+to = "vllm/model_executor/kernels/v41index.so"
+build = "nvcc"
+sources = ["slim_index.cu"]
+cuda = "12.4"
+digest = "sidecar"
+
+[library.v41emc]
+at = "v41emc"
+to = "vllm/model_executor/kernels/v41emc.so"
+build = "nvcc"
+sources = ["coupling.cu"]
+digest = "sidecar"
+
+[library.v41dk23_ops]
+at = "@engine/csrc/v41dk23_ops"
+to = "vllm/model_executor/kernels/v41dk23_ops.so"
+build = "torch"
+sources = ["dense8.cu", "attend.cu", "experts.cu", "open.cu", "transition.cu", "accept.cu", "tokens.cu", "settle6.cu", "attend6.cu", "binding.cpp", "binding6.cpp"]
+cuda_flags = ["-O3", "--diag-error=940", "-Xcompiler=-Werror=return-type", "-Xptxas=-v", "-lineinfo", "-Xcompiler=-fvisibility=hidden", "-DV41_EVICT"]
+digest = "sidecar"
+
+[library.v41lk23_exchange]
+at = "v41lk23"
+to = "vllm/model_executor/kernels/v41lk23_exchange.so"
+build = "nvcc"
+sources = ["v41lk23_exchange.cu"]
+digest = "sidecar"
+
+[library.v41_push_hc6_sm70]
+at = "@engine/csrc"
+to = "vllm/model_executor/kernels/v41_push_hc6_sm70.so"
+build = "nvcc"
+sources = ["v41_push_hc6.cu"]
+digest = "sidecar"
+
+[library.v41tiles]
+at = "v41tiles"
+to = "vllm/model_executor/layers/fused_moe/experts/v41tiles.so"
+build = "torch"
+sources = ["tiles.cu", "panels.cu", "decode.cu", "woa.cu", "dense.cu", "shared.cu", "act.cu", "binding.cpp"]
+prepare = ["dmv_load", "mma_fragments"]
+digest = "sidecar"
+
+[library.v41pf20]
+at = "v41pf20"
+to = "vllm/model_executor/layers/v41pf20.so"
+build = "torch"
+sources = ["payload.cu", "binding.cpp"]
+digest = "sidecar"
+
+[library.v41mhc]
+at = "v41mhc"
+to = "vllm/model_executor/kernels/mhc/v41mhc/build/v41mhc.so"
+build = "torch"
+sources = ["v41mhc.cu"]
+cuda_flags = ["-O3", "-gencode", "arch=compute_70,code=sm_70", "-std=c++17", "--fmad=false", "-Xptxas=-v"]
+
+[library.v41lk23_engram]
+at = "@engine/csrc/v41lk23"
+to = "vllm/model_executor/layers/v41lk23_engram.so"
+build = "g++"
+sources = ["engram_reader.cpp"]
+digest = "sidecar"
+
+[library.v41bt23_engram]
+at = "@engine/csrc/v41lk23"
+to = "vllm/model_executor/layers/v41bt23_engram.so"
+build = "g++"
+sources = ["engram_reader.cpp"]
+digest = "sidecar"
+define = ["V41_ENGRAM_IDLE_NS=200000"]
+
+[library.v41k]
+cuda = "12.6"
+at = "v41k"
+to = "bench/v41k/build/v41k.so"
+build = "torch"
+sources = ["v41k.cu"]
+include = ["@engine/csrc", "@engine/csrc/sm70_turbomind/lmdeploy"]
+cuda_flags = ["-O3", "-gencode", "arch=compute_70,code=sm_70", "--expt-relaxed-constexpr", "-std=c++20", "-DENABLE_SM70_TURBOMIND=1", "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__", "-U__CUDA_NO_BFLOAT16_CONVERSIONS__"]
+cxx_flags = ["-O3", "-std=c++20"]
+
+[library.v41idx]
+at = "v41idx"
+to = "bench/v41idx/build/v41idx.so"
+build = "torch"
+sources = ["v41idx.cu"]
+cuda_flags = ["-O3", "-gencode", "arch=compute_70,code=sm_70", "--expt-relaxed-constexpr", "-std=c++20", "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__", "-U__CUDA_NO_BFLOAT16_CONVERSIONS__"]
+cxx_flags = ["-O3", "-std=c++20"]
+
+[library.v41idx3]
+cuda = "12.6"
+at = "v41idx3"
+to = "bench/v41idx3/build/v41idx3.so"
+build = "torch"
+sources = ["v41idx3.cu"]
+cuda_flags = ["-O3", "-gencode", "arch=compute_70,code=sm_70", "--expt-relaxed-constexpr", "-std=c++17", "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__"]
+cxx_flags = ["-O3", "-std=c++17"]
+
+[library.v41pidx]
+at = "v41pidx"
+to = "bench/v41pidx/build/v41pidx.so"
+build = "torch"
+sources = ["v41pidx.cu"]
+cuda_flags = ["-O3", "-gencode", "arch=compute_70,code=sm_70", "--expt-relaxed-constexpr", "-std=c++17", "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__", "--fmad=false"]
+cxx_flags = ["-O3", "-std=c++17"]
+
+[library.v41draft]
+at = "v41draft"
+to = "bench/v41draft/build/v41draft.so"
+build = "torch"
+sources = ["v41draft.cu"]
+cuda_flags = ["-O3", "-gencode", "arch=compute_70,code=sm_70", "--expt-relaxed-constexpr", "-std=c++20", "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__", "-U__CUDA_NO_BFLOAT16_CONVERSIONS__"]
+cxx_flags = ["-O3", "-std=c++20"]
+
+[library.ds41_sparse_prefill]
+at = "sparse_prefill"
+to = "vllm/models/deepseek_v41/ds41_sparse_prefill.so"
+build = "torch-module"
+sources = ["ds41_sparse_prefill_sm70.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode=arch=compute_70,code=sm_70", "-Xptxas=-v", "-lineinfo"]
+cxx_flags = ["-O3", "-std=c++17"]
+
+[library.k2attn]
+cuda = "12.6"
+spills = "the attention kernel for parts of four, 20 bytes; the library we serve has the same code"
+at = "k2attn"
+to = "vllm/models/deepseek_v41/k2attn.so"
+build = "torch"
+sources = ["k2_attn.cu"]
+
+[library.k3s4_blas]
+at = "s4_blas"
+to = "vllm/models/deepseek_v41/k3s4_blas.so"
+build = "torch"
+sources = ["s4_blas.cpp"]
+prepare = ["s4_source"]
+cxx_flags = ["-O2", "-g0"]
+ld_flags = ["-lcublas", "-lc10_cuda", "-ltorch_cuda"]
+digest = "s4"
+
+# From here on nearly all sources lie in the engine: kernels of one round of writing (1 to 6 rows) and of prompts, each one plain library.
+
+[library.v41ask6]
+at = "@engine/csrc/v41ask6"
+to = "vllm/model_executor/kernels/v41ask6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["ask6.cu"]
+digest = "sidecar"
+
+[library.v41keys6]
+at = "@engine/csrc/v41keys6"
+to = "vllm/model_executor/kernels/v41keys6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["keys6.cu"]
+include = ["@engine/csrc/v41ask6"]
+digest = "sidecar"
+
+[library.v41seek6]
+at = "@engine/csrc/v41seek6"
+to = "vllm/model_executor/kernels/v41seek6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["seek6.cu"]
+digest = "sidecar"
+
+[library.v41open6]
+at = "@engine/csrc/v41open6"
+to = "vllm/model_executor/kernels/v41open6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["open6.cu"]
+digest = "sidecar"
+
+[library.v41tail6]
+at = "@engine/csrc/v41tail6"
+to = "vllm/model_executor/kernels/v41tail6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["tail6.cu"]
+digest = "sidecar"
+
+[library.v41unpack16]
+at = "@engine/csrc/v41unpack16"
+to = "vllm/model_executor/kernels/v41unpack16.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["unpack16.cu"]
+digest = "sidecar"
+
+[library.v41blocks]
+at = "@engine/csrc/v41blocks"
+to = "vllm/model_executor/kernels/v41blocks.so"
+build = "nvcc"
+cuda = "12.8"
+sources = ["v41blocks.cu"]
+digest = "sidecar"
+
+[library.v41pf25_attn]
+at = "v41pf25"
+to = "vllm/model_executor/kernels/v41pf25_attn.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["attn.cu"]
+define = ["BREAK=0"]
+digest = "sidecar"
+
+[library.v41pf25_norm]
+at = "v41pf25"
+to = "vllm/model_executor/kernels/v41pf25_norm.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["norm.cu"]
+define = ["BREAK=0"]
+digest = "sidecar"
+
+[library.v41pf25_rows]
+at = "v41pf25"
+to = "vllm/model_executor/kernels/v41pf25_rows.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["rows.cu"]
+define = ["BREAK=0"]
+digest = "sidecar"
+
+[library.v41unit6]
+at = "@engine/csrc/v41unit6"
+to = "vllm/model_executor/kernels/v41unit6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["@engine/csrc/v41late6/settle.cu", "choose6.cu", "@engine/csrc/v41turn6/turn6.cu"]
+include = ["@engine/csrc/v41late6"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DLATE6"]
+digest = "sidecar"
+
+[library.v41best6]
+at = "@engine/csrc/v41best6"
+to = "vllm/model_executor/kernels/v41best6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["best6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41lean6]
+at = "@engine/csrc/v41lean6"
+to = "vllm/model_executor/kernels/v41lean6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["lean6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41near6]
+at = "@engine/csrc/v41near6"
+to = "vllm/model_executor/kernels/v41near6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["near6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41wide6]
+at = "@engine/csrc/v41wide6"
+to = "vllm/model_executor/kernels/v41wide6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["wide6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41wide6_ahead]
+at = "@engine/csrc/v41wide6"
+to = "vllm/model_executor/kernels/v41wide6_ahead.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["wide6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DAHEAD"]
+digest = "sidecar"
+
+[library.v41downq]
+at = "@engine/csrc/v41downq"
+to = "vllm/model_executor/kernels/v41downq.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["downq.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41downw]
+at = "@engine/csrc/v41downw"
+to = "vllm/model_executor/kernels/v41downw.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["downw.cu"]
+include = ["@engine/csrc/v41downq"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41keys]
+at = "@engine/csrc/v41keys"
+to = "vllm/model_executor/kernels/v41keys.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["keys.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41place]
+at = "@engine/csrc/v41place"
+to = "vllm/model_executor/kernels/v41place.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["place.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-DXBREAK=0", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41few]
+at = "@engine/csrc/v41few"
+to = "vllm/model_executor/kernels/v41few.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["few.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-DXBREAK=0", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41winlane]
+at = "@engine/csrc/v41winlane"
+to = "vllm/model_executor/kernels/v41winlane.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["winlane.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DBREAK=0"]
+digest = "sidecar"
+
+[library.v41pf25_two]
+at = "v41pf25"
+to = "vllm/model_executor/kernels/v41pf25_two.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["index_two.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DLEAST=(8*Keys)", "-DTBREAK=0"]
+digest = "sidecar"
+
+[library.v41pf25_pack]
+at = "v41pf25"
+to = "vllm/model_executor/kernels/v41pf25_pack.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["index_packed.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DLEAST=(8*Keys)", "-DPBREAK=0"]
+digest = "sidecar"
+
+[library.v41five]
+at = "@engine/csrc/v41five"
+to = "vllm/model_executor/kernels/v41five.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["five.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-fvisibility=default", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41guess6]
+at = "@engine/csrc/v41guess6"
+to = "vllm/model_executor/kernels/v41guess6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["guess6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-fvisibility=default", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41copies]
+at = "@engine/csrc/v41copies"
+to = "vllm/model_executor/kernels/v41copies.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["copies.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-fvisibility=default", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41settle5]
+at = "@engine/csrc/v41settle5"
+to = "vllm/model_executor/kernels/v41settle5.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["settle5.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-fvisibility=default", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41attend5]
+at = "@engine/csrc/v41attend5"
+to = "vllm/model_executor/kernels/v41attend5.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["attend5.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-fvisibility=default", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41draft5]
+at = "@engine/csrc/v41draft5"
+to = "vllm/model_executor/kernels/v41draft5.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["draft5.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41down5]
+at = "@engine/csrc/v41down5"
+to = "vllm/model_executor/kernels/v41down5.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["down5.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-fvisibility=default", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41quick6]
+at = "@engine/csrc/v41quick6"
+to = "vllm/model_executor/kernels/v41quick6.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["quick6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DLATE6"]
+digest = "sidecar"
+
+[library.v41quick6_ahead]
+at = "@engine/csrc/v41quick6"
+to = "vllm/model_executor/kernels/v41quick6_ahead.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["quick6.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DLATE6", "-DAHEAD"]
+digest = "sidecar"
+
+[library.v41quarter]
+at = "@engine/csrc/v41quarter"
+to = "vllm/model_executor/kernels/v41quarter.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["quarter.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared", "-DQUARTER_BREAK=0"]
+digest = "sidecar"
+
+[library.v41kept5]
+at = "@engine/csrc/v41kept5"
+to = "vllm/model_executor/kernels/v41kept5.so"
+build = "nvcc"
+cuda = "12.8"
+sources = ["kept5.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+digest = "sidecar"
+
+[library.v41ram_room]
+at = "@engine/csrc/v41ram"
+to = "vllm/model_executor/layers/fused_moe/experts/v41ram/v41ram_room.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["room.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC", "-Xcompiler=-Wall", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-shared"]
+ld_flags = ["-Xlinker", "-Bsymbolic", "-lcuda"]
+digest = "sidecar"
+
+[library.v41ram_card]
+at = "@engine/csrc/v41ram"
+to = "vllm/model_executor/layers/fused_moe/experts/v41ram/v41ram_card.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["card.cu"]
+ld_flags = ["-Xlinker", "-Bsymbolic"]
+digest = "sidecar"
+
+[library.v41ram_prompt]
+at = "@engine/csrc/v41ram"
+to = "vllm/model_executor/layers/fused_moe/experts/v41ram/v41ram_prompt.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["prompt.cu"]
+ld_flags = ["-Xlinker", "-Bsymbolic"]
+digest = "sidecar"
+
+[library.v41ram_mover]
+at = "@engine/csrc/v41ram"
+to = "vllm/model_executor/layers/fused_moe/experts/v41ram/v41ram_mover.so"
+build = "g++"
+cxx_flags = ["-std=c++20", "-O2", "-march=x86-64-v3", "-Wall", "-Wextra", "-static-libstdc++", "-static-libgcc"]
+sources = ["mover.cpp"]
+digest = "sidecar"
+
+[library.v41board]
+at = "@engine/csrc/v41board"
+to = "vllm/model_executor/kernels/v41board.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["v41board.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-Wall", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v", "-DBREAK=0", "-shared", "-Xlinker", "-Bsymbolic"]
+digest = "sidecar"
+
+[library.v41lean8]
+at = "@engine/csrc/v41dense8"
+to = "vllm/model_executor/kernels/v41lean8.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["lean8.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v,-maxrregcount=128", "-shared"]
+digest = "sidecar"
+
+[library.v41unpack8]
+at = "@engine/csrc/v41dense8"
+to = "vllm/model_executor/kernels/v41unpack8.so"
+build = "nvcc"
+cuda = "12.4"
+sources = ["unpack8.cu"]
+cuda_flags = ["-O3", "-std=c++17", "-Xcompiler=-fPIC,-fvisibility=default", "-gencode", "arch=compute_70,code=sm_70", "-Xptxas=-v,-maxrregcount=128", "-shared"]
+digest = "sidecar"
