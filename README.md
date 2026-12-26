@@ -39,6 +39,7 @@ Weights: [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/Lib
 their scales another way and changes none ([its maker's check](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4#verification)), and our converter stops at the first block that has no exact form. The six
 large dense matrices of every layer are DeepSeek's own FP8 bytes. Not DeepSeek's own: the Engram tables, 4 bits in the pack where DeepSeek has 8; the embedding table, the output head and the two
 projections of the Engram part, 5 bits; two smaller matrices of the attention, 8 bits by ggml's quantizer: [the format of every weight](docs/design.md#the-weights-that-are-not-experts).
+This build's [page on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) holds its card and no files of its own.
 
 ## Speed
 

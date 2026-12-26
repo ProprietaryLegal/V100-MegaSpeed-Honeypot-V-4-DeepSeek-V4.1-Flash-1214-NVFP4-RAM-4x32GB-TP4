@@ -19,7 +19,7 @@ scripts/install.sh                                     # every step below, one a
 |---|---|---|
 | `scripts/check.sh` | says what this machine has and what is missing: programs, driver, cards and their NVLink board, processor, memory, drive. Changes nothing | |
 | `scripts/toolchain.sh` | NVIDIA's compiler, CUDA 12.8, 12.6 and 12.4, from NVIDIA's archives into the build folder. No root | 1.9 GB download |
-| `scripts/build.sh` | the Python environment (every package by hash), the engine from [`engine/src`](engine/src), the processor's program `v41ram`, the kernel libraries | 6 GB download, 4 GB of memory for each of `JOBS` compilers, no card |
+| `scripts/build.sh` | the Python environment (every package by hash), the engine from [`engine/src`](engine/src), the processor's program `v41ram`, the kernel libraries | 5 GB download, 4 GB of memory for each of `JOBS` compilers, no card |
 | `scripts/weights.sh` | the checkpoint, [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) at `cfb4d6fa`, every file checked | 429 GB download |
 | `scripts/convert.sh` | the files the server reads, each checked against the sha256 of the file this build serves | 421 GB, no card |
 | `scripts/ram.sh load` | reads all experts into memory and checks each file again; they stay there | 260 GiB in `/dev/shm` |
