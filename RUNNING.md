@@ -85,6 +85,8 @@ The names and shapes in `dense.gguf` and four small integer tables come from a p
 
 ## If something goes wrong
 
+If a kernel fails to build, gives wrong answers or runs slowly, see [LLM-README.md](LLM-README.md).
+
 - `build/logs/` holds the log of each build step, `build/run/server.log` the server's, `build/run/v41ram.log` the processor's program's.
 - "the experts need 260 GiB in /dev/shm": see above, Room in `/dev/shm`.
 - A start that ends with "out of memory" on a card: something else uses that card, or `CARD_LIMIT_MIB` is higher than your driver leaves free.

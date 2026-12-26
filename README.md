@@ -26,6 +26,8 @@ NVIDIA's compiler, the Python packages and the checkpoint (429 GB). They build t
 processor, convert the weights and compare each converted file with the sha256 of the one this build serves. Each step alone, the settings and what to do when
 something fails: [RUNNING.md](RUNNING.md).
 
+If a kernel fails to build, gives wrong answers or runs slowly, see [LLM-README.md](LLM-README.md).
+
 <!-- tested:begin -->
 **What was tested,** on 2026-12-26, with this repository. Its scripts fetched the compiler and built the engine, the kernel libraries and the processor's program from a fresh clone, on our machine and in an empty Ubuntu 24.04 on
 another one. On our four cards `scripts/start.sh` had the server ready after three minutes, with the experts already in memory; it passed `scripts/smoke.sh` and gave the figures below. The same server then answered 300 greetings with random
