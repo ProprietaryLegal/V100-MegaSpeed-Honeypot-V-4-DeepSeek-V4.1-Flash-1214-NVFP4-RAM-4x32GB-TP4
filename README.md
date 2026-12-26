@@ -31,9 +31,9 @@ If a kernel fails to build, gives wrong answers or runs slowly, see [LLM-README.
 <!-- tested:begin -->
 **What was tested,** on 2026-12-26, with this repository. Its scripts fetched the compiler and built the engine, the kernel libraries and the processor's program from a fresh clone, on our machine and in an empty Ubuntu 24.04 on
 another one. On our four cards `scripts/start.sh` had the server ready after three minutes, with the experts already in memory; it passed `scripts/smoke.sh` and gave the figures below. The same server then answered 300 greetings with random
-seeds, chats that go on, JSON forms, tools, stop words and cut answers as it should, and named the lines hidden in prompts of 5,000 to 40,000 tokens and in three chats of 523,000 tokens at once. The programs in [`convert/`](convert), each run by
-itself, made every file of the model from the public checkpoint with the sha256 that `config/` lists. Not run: `scripts/weights.sh` over all 429 GB and `scripts/convert.sh` from end to end; any other processor, memory or driver; hours of use
-by several people.
+seeds, chats that go on, JSON forms, tools, stop words and cut answers as it should, and named the lines hidden in prompts of 5,000 to 40,000 tokens and in three chats of 523,000 tokens at once. In the same empty Ubuntu on the other
+machine `scripts/weights.sh` then fetched all 429 GB and `scripts/convert.sh` ran from end to end, in three hours and two: every file of the model has the sha256 that `config/` lists, and a second start of each script found nothing left to do.
+Not run: the server on any other machine, processor, memory or driver than ours; hours of use by several people.
 <!-- tested:end -->
 
 Weights: [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) @ `cfb4d6fa`, made from
