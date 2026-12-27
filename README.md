@@ -33,6 +33,7 @@ If a kernel fails to build, gives wrong answers or runs slowly, see [LLM-README.
 another one. On our four cards `scripts/start.sh` had the server ready after three minutes, with the experts already in memory; it passed `scripts/smoke.sh` and gave the figures below. The same server then answered 300 greetings with random
 seeds, chats that go on, JSON forms, tools, stop words and cut answers as it should, and named the lines hidden in prompts of 5,000 to 40,000 tokens and in three chats of 523,000 tokens at once. In the same empty Ubuntu on the other
 machine `scripts/weights.sh` then fetched all 429 GB and `scripts/convert.sh` ran from end to end, in three hours and two: every file of the model has the sha256 that `config/` lists, and a second start of each script found nothing left to do.
+The converted model has been ready to download since 2026-12-27: all 176 files on our page have the size and sha256 that `config/model.txt` lists, and `scripts/model.sh` was tried with the small ones, broken off and with a damaged file too. Not run: the whole download, and a start from it.
 Not run: the server on any other machine, processor, memory or driver than ours; hours of use by several people.
 <!-- tested:end -->
 
