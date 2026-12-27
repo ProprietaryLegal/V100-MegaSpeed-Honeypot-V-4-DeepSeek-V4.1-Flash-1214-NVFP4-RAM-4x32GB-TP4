@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-27: the conversion works again
+
+`scripts/convert.sh` read 6 MB of names, shapes and tables from a model page whose publisher replaced the files on December 27, so a new install stopped there.
+They are now in this repository. The converted files are the same, byte for byte. Reported by u/Realistic_Gap_5871.
+
 ## First release
 
 DeepSeek-V4.1-Flash-1214 on four V100-SXM2 32 GB: every routed expert in host memory at DeepSeek's own 4 bits, two fifths of them on the cards too, the rest computed by the processor;

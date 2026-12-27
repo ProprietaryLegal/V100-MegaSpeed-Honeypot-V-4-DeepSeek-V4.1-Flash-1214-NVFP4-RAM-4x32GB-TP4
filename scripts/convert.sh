@@ -32,8 +32,8 @@ if ! [ -f "$MODEL_DIR/complete" ]; then
           -DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF &&
         cmake --build "$2" --target ggml-base' _ "$BUILD_DIR/llama.cpp" "$ggml" > "$BUILD_DIR/logs/ggml.log" 2>&1 || die "ggml did not compile, see $BUILD_DIR/logs/ggml.log"
     fi
-    convert template.py "$BUILD_DIR/template"
-    convert dense.py "$CHECKPOINT_DIR" "$MODEL_DIR/dense.gguf" --template "$BUILD_DIR"/template/*.gguf --ggml "$ggml/bin/libggml-base.so" --threads "$cores"
+    convert template.py "$BUILD_DIR/template.gguf"
+    convert dense.py "$CHECKPOINT_DIR" "$MODEL_DIR/dense.gguf" --template "$BUILD_DIR/template.gguf" --ggml "$ggml/bin/libggml-base.so" --threads "$cores"
   fi
 
   if ! [ -f "$MODEL_DIR/DeepSeek-V4.1-Flash-1214-dense8.safetensors" ]; then

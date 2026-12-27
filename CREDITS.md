@@ -11,7 +11,7 @@ misdescribed anyone's contribution, open an issue and it will be corrected.
 - **LibertAIDAI** ([LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) @ `cfb4d6fa`): the NVFP4 pack from which every weight here is converted or copied, with its 4-bit Engram tables.
 - **ggml** (in [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) @ `1acee6bf`, MIT): its quantizer makes the dense GGUF; fetched and built by `scripts/convert.sh`.
 - **ISTA-DASLab** ([DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) @ `ad1e8991`, MIT): the tensor names, shapes and types and four integer Engram tables that the
-  dense GGUF takes over. No weight of it is in this build.
+  dense GGUF takes over. They are in `config/template.gguf.xz`, because the publisher has since replaced that revision. No weight of it is in this build.
 
 ## Engine and kernels
 

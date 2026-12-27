@@ -81,7 +81,7 @@ maker's 4-bit form of DeepSeek's):
 | `drafter/` | the DSpark drafter | [`convert/drafter.py`](convert/drafter.py): its shards as they are, with a configuration of their own |
 | `coarse-head/` | a table of 55 MB that `scripts/weights.sh` fetches from our model page | as it is. It ranks the words of a guess, and only the leaders get their exact score from the drafter's output head. It was made from that head and public texts, and changes how many guesses are kept, not the probabilities of the text |
 
-The names and shapes in `dense.gguf` and four small integer tables come from a published GGUF of the model's sister release; the script reads 6 MB of it by byte range, no weight.
+The tokenizer, the names and shapes in `dense.gguf` and four small integer tables come from a published GGUF of the model's sister release. They are in this repository (`config/template.gguf.xz`), without any weight.
 
 ## If something goes wrong
 

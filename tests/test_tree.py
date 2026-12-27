@@ -4,6 +4,8 @@ import hashlib
 import lzma
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import build
@@ -43,6 +45,21 @@ def test_the_8_bit_matrices_have_one_name_and_are_those_the_engine_takes() -> No
     ours = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign) and node.targets[0].id == "MATRICES")
     engine = (ROOT / "engine/src/vllm/models/deepseek_v41/dense8.py").read_text()
     assert ours == {name: (int(n), int(k)) for name, n, k in re.findall(r'Matrix\("([\w.]+)", (\d+), (\d+), [01]\)', engine)}
+
+
+# Of the four Engram hash tables: where they lie in dense.gguf, their bytes, and the sha256 of the same bytes in the files ISTA-DASLab published.
+HASH_TABLES = {"token map": (5315200, 517120, "c60a86322ec17b4142bfef3c57a8d81fb428550cdf487f88a4320cb59fe46481"), "primes": (5832320, 384, "ed542f58c4b3593c4120e899620231785b695dfc61bcc3d04b61b113abd9cf9e"),
+               "offsets": (5832704, 384, "edf229962df441c86f9c20cbc126579dd548421e231250b146ee6f5bea0b2f8b"), "multipliers": (5833088, 64, "7345f44ec93e965df6581af59c78a5dd6efba7be2e855486450a6594d7ebd7c6")}
+
+
+def test_the_conversion_has_its_template_and_downloads_nothing(tmp_path: Path) -> None:
+    out = tmp_path / "template.gguf"
+    subprocess.run([sys.executable, ROOT / "convert/template.py", out], check=True)
+    with out.open("rb") as f:
+        for name, (offset, length, digest) in HASH_TABLES.items():
+            f.seek(offset)
+            assert hashlib.sha256(f.read(length)).hexdigest() == digest, name
+    assert [p.name for p in (ROOT / "convert").glob("*.py") if "://" in p.read_text()] == []
 
 
 def test_the_texts_are_those_their_page_names() -> None:

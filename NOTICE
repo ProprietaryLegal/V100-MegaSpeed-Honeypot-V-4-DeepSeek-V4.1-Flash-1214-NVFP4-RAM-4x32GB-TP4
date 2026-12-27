@@ -12,6 +12,9 @@ Third-party material in this tree:
   dnv2003/v100-skinny (MIT; the notice is in each folder as LICENSE.v100-skinny). sparse_prefill/ is from philbert440/deepseek-v4.1-v100
   (Apache-2.0) with changes. The others are ours or follow the engine's Apache-2.0 code, as their headers say.
 - tools/texts/: two texts in the public domain, for the bench. tools/texts/README.md says where they come from.
+- config/template.gguf.xz: the front of our dense.gguf, no weights. It holds DeepSeek's tokenizer and model settings (MIT, Copyright (c) 2023
+  DeepSeek, LICENSES/MIT-DeepSeek.txt), and the tensor names, shapes and types, the chat template and four small integer tables as
+  ISTA-DASLab's DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF (MIT) had them.
 - Fetched by the scripts, not contained here, each under its own terms: NVIDIA's CUDA toolkit components (NVIDIA's licence for them), the Python
   packages of config/requirements.txt, llama.cpp (MIT), CUTLASS (BSD-3-Clause), Triton (MIT), FlashAttention-V100 (BSD-3-Clause) and the model files (MIT).
 
