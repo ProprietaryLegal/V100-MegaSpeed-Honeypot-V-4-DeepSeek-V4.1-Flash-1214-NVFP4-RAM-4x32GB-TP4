@@ -17,14 +17,14 @@ question in a chat of that length gets its first word after a third of a second:
 git clone https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4 volta-4x
 cd volta-4x
 sudo apt-get update && sudo apt-get install -y $(cat config/apt-packages.txt)      # Ubuntu 24.04
-scripts/install.sh      # check, compiler, engine, weights, conversion, start, smoke test
+scripts/install.sh      # check, compiler, engine, model, start, smoke test
 ```
 
 You need four V100-SXM2 32 GB on one NVLink board, 308 GiB of memory (411 is better), eight processor cores with AVX2 (twelve were measured), an NVIDIA driver
-from 550 to 580 and about 890 GB of drive ([what it needs](#what-it-needs)). The scripts fetch the rest from its publishers, with fixed versions and checksums:
-NVIDIA's compiler, the Python packages and the checkpoint (429 GB). They build the engine, its kernel libraries and the program that computes experts on the
-processor, convert the weights and compare each converted file with the sha256 of the one this build serves. Each step alone, the settings and what to do when
-something fails: [RUNNING.md](RUNNING.md).
+from 550 to 580 and about 455 GB of drive ([what it needs](#what-it-needs)). The scripts fetch the rest from its publishers, with fixed versions and checksums:
+NVIDIA's compiler, the Python packages and the converted model (421 GB, from [our page](https://huggingface.co/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4)).
+They build the engine, its kernel libraries and the program that computes experts on the processor. `scripts/install.sh --convert` makes the same files, byte for byte, from the
+original checkpoint instead; that takes 429 GB more. Each step alone, the settings and what to do when something fails: [RUNNING.md](RUNNING.md).
 
 If a kernel fails to build, gives wrong answers or runs slowly, see [LLM-README.md](LLM-README.md).
 
@@ -41,7 +41,7 @@ Weights: [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/Lib
 their scales another way and changes none ([its maker's check](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4#verification)), and our converter stops at the first block that has no exact form. The six
 large dense matrices of every layer are DeepSeek's own FP8 bytes. Not DeepSeek's own: the Engram tables, 4 bits in the pack where DeepSeek has 8; the embedding table, the output head and the two
 projections of the Engram part, 5 bits; two smaller matrices of the attention, 8 bits by ggml's quantizer: [the format of every weight](docs/design.md#the-weights-that-are-not-experts).
-This build's [page on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) holds its card and no files of its own.
+This build's [page on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) holds the converted files.
 
 ## Speed
 
@@ -134,7 +134,7 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 - **A processor with AVX2, FMA and F16C, and fast memory.** An expert that is not on the cards is 18.2 MB to read. How fast the memory gives them to the cores sets the speed of writing more than anything else in the host:
   [other machines](docs/other-machines.md).
 - **An NVIDIA driver from 550 to 580.** 580 is the last series for the V100. Compiler and Python packages come with the scripts.
-- **Drive**: 30 GB for the build, 429 GB for the checkpoint until it is converted, 421 GB for the converted model.
+- **Drive**: 30 GB for the build and 421 GB for the converted model; with `--convert` 429 GB more for the checkpoint until it is converted.
 
 ## What is in this repository
 

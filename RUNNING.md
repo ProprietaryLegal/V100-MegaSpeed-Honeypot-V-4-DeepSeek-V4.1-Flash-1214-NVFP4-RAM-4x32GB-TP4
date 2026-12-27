@@ -13,15 +13,16 @@ scripts/install.sh                                     # every step below, one a
 ```
 
 `install.sh` can be stopped at any time and started again; a finished step is not done twice. A download that breaks off now and then can be left to itself:
-`until scripts/weights.sh; do sleep 60; done`. The same by hand:
+`until scripts/model.sh; do sleep 60; done`. `scripts/install.sh --convert` makes the model from the original checkpoint instead of downloading it ready. The same by hand:
 
 | Step | What it does | Needs |
 |---|---|---|
 | `scripts/check.sh` | says what this machine has and what is missing: programs, driver, cards and their NVLink board, processor, memory, drive. Changes nothing | |
 | `scripts/toolchain.sh` | NVIDIA's compiler, CUDA 12.8, 12.6 and 12.4, from NVIDIA's archives into the build folder. No root | 1.9 GB download |
 | `scripts/build.sh` | the Python environment (every package by hash), the engine from [`engine/src`](engine/src), the processor's program `v41ram`, the kernel libraries | 5 GB download, 4 GB of memory for each of `JOBS` compilers, no card |
-| `scripts/weights.sh` | the checkpoint, [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) at `cfb4d6fa`, every file checked | 429 GB download |
-| `scripts/convert.sh` | the files the server reads, each checked against the sha256 of the file this build serves | 421 GB, no card |
+| `scripts/model.sh` | the converted model from [our page](https://huggingface.co/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4), every file checked against `config/model.txt` | 421 GB download, no card |
+| or `scripts/weights.sh` | the checkpoint, [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) at `cfb4d6fa`, every file checked | 429 GB download |
+| and `scripts/convert.sh` | the same files made from it, each checked against the sha256 of the file this build serves | 421 GB, no card |
 | `scripts/ram.sh load` | reads all experts into memory and checks each file again; they stay there | 260 GiB in `/dev/shm` |
 | `scripts/ram.sh check` | plays the four cards: does this processor compute experts rightly, and how long does one take? About a minute | no card |
 | `scripts/start.sh` | starts the processor's program and the server and waits until it answers (loads the experts if they are not in memory); if it was started before, only waits. Ctrl-C while it loads ends it | four free cards |
@@ -47,7 +48,7 @@ Each script stops with one plain line if something it needs is missing. `scripts
 
   It is a limit, not a reservation: memory is used only when something lies there. In a Docker container: `--shm-size=280g --cap-add SYS_NICE`; without the second the program may not choose in which half of the memory an expert lies, and says so.
 - **Processor**: AVX2, FMA and F16C (Intel from 2013, AMD from 2017), eight cores or more, hyper-threads not counted: four drive the cards, the others compute experts. More on that: [docs/other-machines.md](docs/other-machines.md).
-- **Drive**: 30 GB for the build, 429 GB for the checkpoint, 421 GB for the converted model. After the conversion the checkpoint can be deleted. The converted model belongs on NVMe: the first start reads 289 GB of it.
+- **Drive**: 30 GB for the build, 421 GB for the converted model. With `--convert` 429 GB more for the checkpoint, which can be deleted after the conversion. The converted model belongs on NVMe: the first start reads 289 GB of it.
 
 ## Settings
 
@@ -69,7 +70,7 @@ quarter of the model. Power and clocks are yours to set; what ours were set to s
 
 ## The conversion
 
-`scripts/convert.sh` makes five things from the checkpoint and lays a sixth beside them. No value of the experts, of the Engram tables and of the 8-bit matrices is rounded (the pack's Engram tables are its
+Only with `scripts/install.sh --convert`, or for whoever wants to see how the files are made. `scripts/convert.sh` makes five things from the checkpoint and lays a sixth beside them. No value of the experts, of the Engram tables and of the 8-bit matrices is rounded (the pack's Engram tables are its
 maker's 4-bit form of DeepSeek's):
 
 | File | From | How |

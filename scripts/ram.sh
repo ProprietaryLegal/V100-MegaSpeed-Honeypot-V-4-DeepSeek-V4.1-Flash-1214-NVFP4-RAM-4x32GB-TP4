@@ -67,7 +67,7 @@ case "${1:-}" in
   load)
     [ $# = 1 ] || die "load takes no words"
     if loaded; then say "the experts are in RAM: $store"; exit 0; fi
-    [ -f "$MODEL_DIR/complete" ] || die "there is no converted model in $MODEL_DIR; run scripts/weights.sh and scripts/convert.sh first"
+    [ -f "$MODEL_DIR/complete" ] || die "there is no converted model in $MODEL_DIR; run scripts/model.sh first"
     running && die "the program is loading already (process $(cat "$pidfile"))"
     mkdir -p "$RAM_DIR"
     [ "$(stat -fc %T "$RAM_DIR")" = tmpfs ] || die "$RAM_DIR is not in RAM (no tmpfs); name a folder below /dev/shm as RAM_DIR in config/settings.env"
