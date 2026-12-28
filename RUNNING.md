@@ -5,8 +5,8 @@ a folder of the clone; nothing is installed outside it except the Ubuntu package
 
 ```sh
 sudo apt-get update && sudo apt-get install -y git
-git clone https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4 honeypot-4x
-cd honeypot-4x
+git clone https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4 honeypot-v-4
+cd honeypot-v-4
 sudo apt-get install -y $(cat config/apt-packages.txt)
 cp config/settings.env.example config/settings.env     # folders, port, cards: change what you need
 scripts/install.sh                                     # every step below, one after the other, to an answering server
