@@ -1,6 +1,6 @@
 # Credits
 
-Volta 4X AmPLIfy is PLI Labs' work: the store of all experts in host memory in the cards' own order, the processor's kernel and the words between it and the cards, the pool of places on the cards and the rule that fills it,
+DeepSeek Honeypot 4X is PLI Labs' work: the store of all experts in host memory in the cards' own order, the processor's kernel and the words between it and the cards, the pool of places on the cards and the rule that fills it,
 the reading of long prompts beside it, most SM70 kernels of a round and of a prompt, the converter, the scripts and the measurements. It stands on the projects below. If we have missed or
 misdescribed anyone's contribution, open an issue and it will be corrected.
 
@@ -29,7 +29,7 @@ misdescribed anyone's contribution, open an issue and it will be corrected.
   - **kezboard233**: [#1157](https://github.com/1CatAI/1Cat-vLLM/pull/1157), the native block-scale QPN8 GEMM, read for the kernel research.
   - The engine's push all-reduce (`custom_all_reduce.cuh`): the flag and fence order our exchange kernels follow.
   - The authors of the pull requests in the engine's patch series: see the
-    [credits of Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/CREDITS.md).
+    [credits of Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/CREDITS.md).
 - **Dennis Vertzyas** ([dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny), MIT kernels, Apache-2.0 fork patches): the QPN W4A16 kernels and their prepack, whose order the experts in memory have too, and the Volta bandwidth findings.
 - **potatoesndbacon** ([maya-volta-deepseek](https://github.com/potatoesndbacon/maya-volta-deepseek), MIT): a four-card build whose processor computes experts as well (2-bit there), and the idea of one kernel for a push sum and the mHC step after it. Own code here.
 - **philbert440** ([deepseek-v4.1-v100](https://github.com/philbert440/deepseek-v4.1-v100), Apache-2.0): the fused attention kernel for prompts (`kernels/sparse_prefill`), with changes; the Volta EXL3 kernels that `exl3_*.cu` in the engine

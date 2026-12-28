@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-28: new name
+
+This build is now a **V100 Mega Speed Honeypot**. It was called Volta 4X AmPLIfy. GitHub leads old links and old clones to the new address; the code and the settings are the same,
+and its page on Hugging Face keeps the old name.
+
 ## 2026-12-27: the conversion works again
 
 `scripts/convert.sh` read 6 MB of names, shapes and tables from a model page whose publisher replaced the files on December 27, so a new install stopped there.

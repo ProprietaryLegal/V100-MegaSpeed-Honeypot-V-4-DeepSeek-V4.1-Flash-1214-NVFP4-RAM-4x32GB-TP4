@@ -1,6 +1,10 @@
-# Volta 4X AmPLIfy: DeepSeek-V4.1-Flash-1214 on four V100-SXM2 32 GB cards, every expert at DeepSeek's own 4 bits (TP4, experts in RAM)
+# V100 Mega Speed Honeypot: DeepSeek-V4.1-Flash-1214 on four V100-SXM2 32 GB cards, every expert at DeepSeek's own 4 bits (TP4, experts in RAM)
+
+![V100 Mega Speed Honeypot, DeepSeek V4.1 Flash on four V100s: it reads a 128K prompt at 6,804 tokens a second, writes 133 on code after a short prompt, holds three chats of 523K tokens and begins to answer a short question after 0.33 seconds](docs/img/banner.png)
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
+
+Until December 28, 2026 this build was called **Volta 4X AmPLIfy**. Old links lead here, and its page on Hugging Face keeps that name.
 
 DeepSeek-V4.1-Flash-1214 served from one board of four Tesla V100 cards, with no expert left out and none quantized further. The model's 15,360 routed
 experts take 260 GiB at the 4 bits DeepSeek published; the four cards have 128 GiB. So all of them lie in the host's memory, two fifths lie on the cards as
@@ -14,8 +18,8 @@ question in a chat of that length gets its first word after a third of a second:
 ## Run it
 
 ```sh
-git clone https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4 volta-4x
-cd volta-4x
+git clone https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4 honeypot-4x
+cd honeypot-4x
 sudo apt-get update && sudo apt-get install -y $(cat config/apt-packages.txt)      # Ubuntu 24.04
 scripts/install.sh      # check, compiler, engine, weights, conversion, start, smoke test
 ```
@@ -159,10 +163,10 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 
 ## Related builds and research
 
-[Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) ·
-[Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) ·
+[DeepSeek Honeypot 12X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) ·
+[DeepSeek Honeypot 8X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) ·
 [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) ·
-[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017) ·
+[Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017) ·
 [volta-v100-research](https://github.com/ProprietaryLegal/volta-v100-research) ·
 [v100-memory-clock](https://github.com/ProprietaryLegal/v100-memory-clock)
 
