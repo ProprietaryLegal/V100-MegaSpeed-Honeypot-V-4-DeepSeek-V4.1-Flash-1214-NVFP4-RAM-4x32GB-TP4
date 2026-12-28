@@ -4,7 +4,7 @@
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
-The number is the number of cards: V-4, [V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4), [V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4). Until December 28, 2026 this build was called **Volta 4X AmPLIfy**. Old links lead here, and its page on Hugging Face keeps that name.
+The number is the number of cards: V-4, [V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4), [V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4). Until December 28, 2026 this build was called **Volta 4X AmPLIfy**. Old links lead here, on Hugging Face too.
 
 DeepSeek-V4.1-Flash-1214 served from one board of four Tesla V100 cards, with no expert left out and none quantized further. The model's 15,360 routed
 experts take 260 GiB at the 4 bits DeepSeek published; the four cards have 128 GiB. So all of them lie in the host's memory, two fifths lie on the cards as
@@ -45,7 +45,7 @@ Weights: [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/Lib
 their scales another way and changes none ([its maker's check](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4#verification)), and our converter stops at the first block that has no exact form. The six
 large dense matrices of every layer are DeepSeek's own FP8 bytes. Not DeepSeek's own: the Engram tables, 4 bits in the pack where DeepSeek has 8; the embedding table, the output head and the two
 projections of the Engram part, 5 bits; two smaller matrices of the attention, 8 bits by ggml's quantizer: [the format of every weight](docs/design.md#the-weights-that-are-not-experts).
-This build's [page on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) holds its card and no files of its own.
+This build's [page on Hugging Face](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) has the converted model ready to download, 421 GB, with the commands for it.
 
 ## Speed
 

@@ -52,4 +52,4 @@ LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4 cfb4d6faf18e4cd5738649c5b4e941d691ef8
 LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4 cfb4d6faf18e4cd5738649c5b4e941d691ef8f79 tokenizer_config.json tokenizer_config.json 801 6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547
 deepseek-ai/DeepSeek-V4.1-Flash-1214 8108c1f477ea07125394e8be834696f6f9b13cfe config.json deepseek-config.json 3311 8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879
 # The drafter's coarse head, a table of 55 MB made from the drafter's own output head and public texts; it changes how many guesses are kept, not the text's probabilities.
-ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4 fd66897cb4d06bc5a936faf415086c2a59e2afe8 coarse-head/guess6.pt guess6.pt 54635977 39e73c626125f427e1d7a07a49ec41ee2574306b453abb8aa5d1df7d587d8d6e
+ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4 fd66897cb4d06bc5a936faf415086c2a59e2afe8 coarse-head/guess6.pt guess6.pt 54635977 39e73c626125f427e1d7a07a49ec41ee2574306b453abb8aa5d1df7d587d8d6e
