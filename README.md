@@ -1,6 +1,6 @@
-# V100 Mega Speed Honeypot V-4: DeepSeek-V4.1-Flash-1214 on four V100-SXM2 32 GB cards, every expert at DeepSeek's own 4 bits (TP4, experts in RAM)
+# V100 Megaspeed Honeypot V-4: DeepSeek-V4.1-Flash-1214 on four V100-SXM2 32 GB cards, every expert at DeepSeek's own 4 bits (TP4, experts in RAM)
 
-![V100 Mega Speed Honeypot V-4, DeepSeek V4.1 Flash on four V100s: it reads a 128K prompt at 6,804 tokens a second, writes 133 on code after a short prompt, holds three chats of 523K tokens and begins to answer a short question after 0.33 seconds](docs/img/banner.png)
+![V100 Megaspeed Honeypot V-4, DeepSeek V4.1 Flash on four V100s: it reads a 128K prompt at 6,804 tokens a second, writes 133 on code after a short prompt, holds three chats of 523K tokens and begins to answer a short question after 0.33 seconds](docs/img/banner.png)
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
@@ -163,8 +163,8 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 
 ## Related builds and research
 
-[DeepSeek Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) ·
-[DeepSeek Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) ·
+[DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) ·
+[DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) ·
 [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) ·
 [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017) ·
 [volta-v100-research](https://github.com/ProprietaryLegal/volta-v100-research) ·
