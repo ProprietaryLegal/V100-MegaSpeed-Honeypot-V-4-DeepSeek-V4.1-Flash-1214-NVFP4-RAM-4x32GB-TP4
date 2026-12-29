@@ -64,6 +64,12 @@ fetch() {  # one line of a download list: repository, revision, path there, name
   [ "$there" = "$file" ] || mv "$there" "$file"
   touch "$file.ok"; echo "checked  $4"
 }
+lacking() {  # the first file of the converted model that MODEL_DIR does not hold in its full size, nothing when all are there
+  local name bytes
+  while read -r _ _ _ name bytes _; do
+    [ "$(stat -Lc %s "$MODEL_DIR/$name" 2> /dev/null)" = "$bytes" ] || { echo "$name"; return; }
+  done < <(grep -v '^#' "$ROOT/config/model.txt")
+}
 fetch_list() {  # fetch_list LIST FOLDER WHAT: every file of the list into the folder, four at once; goes on where it was
   local list left; list=$(grep -v '^#' "$1"); mkdir -p "$2"
   exec 9> "$2/.lock"; flock -n 9 || { [ $? = 1 ] && die "another download or a conversion is at work in $2"; die "files cannot be locked in $2; name a folder on a drive of this machine in config/settings.env"; }
