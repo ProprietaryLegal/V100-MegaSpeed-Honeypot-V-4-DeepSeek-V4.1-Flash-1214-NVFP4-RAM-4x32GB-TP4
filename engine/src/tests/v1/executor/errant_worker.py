@@ -7,6 +7,8 @@ waits for the word of the stage before it, as the engine's hand-off does.
 ERRANT=rank:step:how names the worker that errs, the step, and how: raise, die (its process ends in the middle), hang, or after
 (the error is found behind the whole step). SLOW=loads or warms makes that part of the start last 20 or 60 s, warms with a launch
 of a third of a second always on the card.
+LATE=step:seconds: in that step another card of the board comes so late. This worker's card waits for it as the engine's launches do:
+after their WAIT_SECONDS it gives up, and the step's word is WRONG. FASTER=20 lets that limit pass twenty times as fast.
 SAVES=step:many: in that step worker 0 saves that many chats, worker 1 a third of them, worker 2 a fifth ..., through the engine's own store
 (folder store<rank> in SAID) on a disk that takes DISK seconds a save. TO_END=seconds is what a worker without an engine has.
 Every worker writes what happens, with the time, to its file in the folder SAID.
@@ -24,12 +26,14 @@ import torch
 import torch.distributed as dist
 
 import vllm.v1.executor.multiproc_executor as executor
+from vllm.model_executor.kernels.v41_index_push import WAIT_SECONDS
 from vllm.v1.core.sched.scheduler import Scheduler
 from vllm.v1.kv_cache_interface import FullAttentionSpec
 from vllm.v1.outputs import EMPTY_MODEL_RUNNER_OUTPUT, ModelRunnerOutput
 from vllm.v1.worker.worker_base import AfterTheStep, CompilationTimes, WorkerBase
 
 CARD = 0.02
+WRONG = 13
 CARDS = """
 import ctypes, signal, sys, time
 ctypes.CDLL(None).prctl(1, 9)  # PR_SET_PDEATHSIG: the worker's end is the card's
@@ -101,6 +105,9 @@ class Errant(WorkerBase):
         self.says(f"pid {os.getpid()}")
         self.saves_in, self.saves = (int(n) for n in os.environ.get("SAVES", "-1:0").split(":"))
         self.bed = slow_store(Path(os.environ["SAID"]) / f"store{self.rank}") if self.saves else None
+        late = os.environ.get("LATE", "-1:0").split(":")
+        self.late_in, self.late = int(late[0]), float(late[1])
+        self.limit = WAIT_SECONDS / float(os.environ.get("FASTER", "1"))
         if seconds := os.environ.get("TO_END"):
             executor.SECONDS_TO_END = float(seconds)
 
@@ -113,16 +120,14 @@ class Errant(WorkerBase):
 
     def launch(self, step):
         self.done[step] = threading.Event()
-        print(step, 1 / 3 if step < 0 else LONG if step == self.long else CARD, file=self.card.stdin, flush=True)
+        waits = min(self.late, self.limit) if step == self.late_in else 0
+        print(step, 1 / 3 if step < 0 else LONG if step == self.long else CARD + waits, file=self.card.stdin, flush=True)
         self.says(f"launched {step}")
         return self.done[step]
 
-    def finish(self, seconds):
-        from vllm.v1.worker.gpu.shutdown import finish_v41_saves
-
+    def finish(self):
         for done in list(self.done.values()):
             done.wait()
-        return finish_v41_saves(seconds)
 
     def load_model(self, **_):
         self.says("loads")
@@ -187,7 +192,8 @@ class Errant(WorkerBase):
         if step == self.errs_in:
             self.errs()
             raise AfterTheStep(f"no answer in step {step} on worker {self.rank}")
-        return ModelRunnerOutput(chats, {r: i for i, r in enumerate(chats)}, [[10_000 + step] for _ in chats])
+        word = WRONG if step == self.late_in and self.late > self.limit else 10_000 + step
+        return ModelRunnerOutput(chats, {r: i for i, r in enumerate(chats)}, [[word] for _ in chats])
 
     def take_draft_token_ids(self):
         return None

@@ -191,6 +191,38 @@ def test_the_server_ends(tmp_path, errant):
     assert f" in step {ERRS_IN} on worker {who}" in run.log
 
 
+def words(url: str, model: str, most: int) -> list[int]:
+    """The answer to one chat, by number. Raises where the server answers with an error."""
+    body = dict(model=model, prompt=list(range(3, 33)), max_tokens=most, ignore_eos=True, temperature=0, return_token_ids=True)
+    request = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=120) as answer:
+        return json.load(answer)["choices"][0]["token_ids"]
+
+
+def test_a_card_that_comes_late(tmp_path, monkeypatch):
+    """One of two cards stands still for 200 s, here at twenty times the speed, and goes on. The other one waits for it: the
+    answer comes late, every word of it is right, and the server serves on."""
+    monkeypatch.setenv("LATE", f"{ERRS_IN}:10")
+    monkeypatch.setenv("FASTER", "20")
+    with started(tmp_path, "2:0:none", cut=(1, 2)) as (server, log, url, model):
+        wait_until(server, log, lambda: "Application startup complete" in log.read_text())
+        began = time.time()
+        assert words(url, model, 20) == [10_000 + step for step in range(1, 21)]
+        assert time.time() - began > 10
+        assert words(url, model, 5) == [10_000 + step for step in range(21, 26)]
+
+
+def test_a_card_that_does_not_come(tmp_path, monkeypatch):
+    """The server ends by itself once the step has had no answer for its limit, before the other card gives up."""
+    monkeypatch.setenv("LATE", f"{ERRS_IN}:1000000")
+    monkeypatch.setenv("VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS", "10")
+    with started(tmp_path, "2:0:none", cut=(1, 2)) as (server, log, url, model):
+        wait_until(server, log, lambda: "Application startup complete" in log.read_text())
+        with pytest.raises(OSError):  # HTTP 500, or the connection is gone
+            words(url, model, 20)
+        assert server.wait(40) == 1 and "The engine ended by an error" in log.read_text()
+
+
 def test_a_stop_lets_the_cards_finish(tmp_path):
     """The server is stopped by SIGTERM. The step's answer is there long before the first board's card has finished."""
     run = serve(tmp_path, f"2:{ERRS_IN}:none", stop=True)
