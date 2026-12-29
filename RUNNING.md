@@ -38,7 +38,7 @@ Each script stops with one plain line if something it needs is missing. `scripts
 - **An NVIDIA driver from 550 to 580**, with its proprietary kernel modules (Ubuntu: `nvidia-driver-580`); the open ones (`nvidia-driver-580-open`) do not know the V100. 580 is the last series
   that supports it; the build runs on 580.159.03. No CUDA has to be installed.
 - **Memory.** 260 GiB for the experts and about 48 free for the server. With 103 more the Engram table stays in memory too (Linux keeps it there by itself as a file it has read); with less it is read from the drive, a few
-  rows a round.
+  rows a round and thousands for a long prompt.
 - **Room in `/dev/shm`.** The experts lie in a folder there (`RAM_DIR`), because several programs share them. Linux gives `/dev/shm` half of the memory, 252 GiB on a machine with 512: not enough. Until the next boot
   `sudo mount -o remount,size=280G /dev/shm`; for good, this line in `/etc/fstab`:
 

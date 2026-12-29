@@ -39,8 +39,8 @@ another one. On our four cards `scripts/start.sh` had the server ready after thr
 seeds, chats that go on, JSON forms, tools, stop words and cut answers as it should, and named the lines hidden in prompts of 5,000 to 40,000 tokens and in three chats of 523,000 tokens at once. In the same empty Ubuntu on the other
 machine `scripts/weights.sh` then fetched all 429 GB and `scripts/convert.sh` ran from end to end, in three hours and two: every file of the model has the sha256 that `config/` lists, and a second start of each script found nothing left to do.
 On 2026-12-29 `scripts/install.sh` ran on our machine with the model downloaded ready: all 421 GB came from our page, every file with the size and sha256 that `config/model.txt` lists. With the experts in memory the server was ready after 160 seconds and
-passed `scripts/smoke.sh`, with a prompt of 97,864 tokens. The engine was the one built on December 26 from the same source. `engram.bin` lay on an NVMe for this and was in memory when the server answered; read from a hard drive, the server had ended at that prompt.
-Not run: the server on any other machine, processor, memory or driver than ours; a long prompt with the Engram tables read from the SSD, as with less than 411 GiB of memory; hours of use by several people.
+passed `scripts/smoke.sh`, with a prompt of 97,864 tokens. The engine was the one built on December 26 from the same source. It passed with the Engram tables in memory, 25 seconds for the six questions, and again with them read from an NVMe, as with less than 411 GiB of memory, 26 seconds; read from a hard drive, the server ended at that prompt.
+Not run: the server on any other machine, processor, memory or driver than ours; hours of use by several people.
 <!-- tested:end -->
 
 Weights: [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) @ `cfb4d6fa`, made from
