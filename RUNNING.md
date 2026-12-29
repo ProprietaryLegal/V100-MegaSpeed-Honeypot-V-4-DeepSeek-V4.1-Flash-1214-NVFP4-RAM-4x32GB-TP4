@@ -48,7 +48,8 @@ Each script stops with one plain line if something it needs is missing. `scripts
 
   It is a limit, not a reservation: memory is used only when something lies there. In a Docker container: `--shm-size=280g --cap-add SYS_NICE`; without the second the program may not choose in which half of the memory an expert lies, and says so.
 - **Processor**: AVX2, FMA and F16C (Intel from 2013, AMD from 2017), eight cores or more, hyper-threads not counted: four drive the cards, the others compute experts. More on that: [docs/other-machines.md](docs/other-machines.md).
-- **Drive**: 30 GB for the build, 421 GB for the converted model. With `--convert` 429 GB more for the checkpoint, which can be deleted after the conversion. The converted model belongs on NVMe: the first start reads 289 GB of it.
+- **Drive**: 30 GB for the build, 421 GB for the converted model. With `--convert` 429 GB more for the checkpoint, which can be deleted after the conversion. The converted model has to lie on an SSD, best an NVMe: the first start
+  reads 289 GB of it, and a prompt reads the Engram tables a row at a time. From a hard drive our server answered short questions and ended at the first long prompt.
 
 ## Settings
 

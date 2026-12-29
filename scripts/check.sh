@@ -58,6 +58,12 @@ for drive in "${!want[@]}"; do
   else no "${want[$drive]} GB of free space for ${whose[$drive]}; there are ${free[$drive]}. Name folders on other drives in config/settings.env"; fi
 done
 
+# A prompt asks for thousands of single rows of the Engram tables at once. A hard drive gives a few hundred a second, and the cards wait only seconds for each other.
+at=$MODEL_DIR/engram.bin; while ! [ -e "$at" ]; do at=$(dirname "$at"); done
+if [ "$(lsblk -ndo ROTA "$(df --output=source "$at" | tail -1)" 2> /dev/null | tr -d ' ')" = 1 ]; then
+  no "an SSD, best an NVMe, for the model: $at is on a hard drive. Short questions work from there, but the server ends at the first long prompt. Name another folder as MODEL_DIR in config/settings.env"
+fi
+
 if [ -n "$cards" ] && [ -x "$PY" ] && [ -e "$VENV/.packages" ] && [ -z "$quick" ]; then
   "$PY" -I -c 'import torch' 2> /dev/null || true  # once before the clock starts: read from a slow drive that alone takes a minute or two
   busy=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader -i "$cards" | wc -l)

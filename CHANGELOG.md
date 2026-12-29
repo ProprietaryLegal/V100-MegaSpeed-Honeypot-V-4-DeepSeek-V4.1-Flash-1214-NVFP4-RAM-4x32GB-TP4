@@ -6,6 +6,9 @@
 conversion. `scripts/install.sh --convert` makes the same files from the checkpoint, as before. A model that is converted already stays as it is. If you have
 begun with the checkpoint, go on with `scripts/install.sh --convert`.
 
+`scripts/check.sh` says now when the model would lie on a hard drive: it needs an SSD, because a prompt reads the Engram tables a row at a time. A downloaded file gets its name only when its checksum
+was right.
+
 ## 2026-12-29: the coarse head is off
 
 `VLLM_V41_GUESS6` is no longer set. In the kernel test it makes a writing round 0.06 ms shorter, but fewer of its guesses are kept: for the same words the server took 1.74 % more rounds (standard error

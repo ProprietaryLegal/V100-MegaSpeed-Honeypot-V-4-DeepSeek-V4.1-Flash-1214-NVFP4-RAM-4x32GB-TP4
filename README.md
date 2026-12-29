@@ -26,7 +26,7 @@ scripts/install.sh      # check, compiler, engine, model, start, smoke test
 ```
 
 You need four V100-SXM2 32 GB on one NVLink board, 308 GiB of memory (411 is better), eight processor cores with AVX2 (twelve were measured), an NVIDIA driver
-from 550 to 580 and about 455 GB of drive ([what it needs](#what-it-needs)). The scripts fetch the rest from its publishers, with fixed versions and checksums:
+from 550 to 580 and about 455 GB on an SSD, best an NVMe ([what it needs](#what-it-needs)). The scripts fetch the rest from its publishers, with fixed versions and checksums:
 NVIDIA's compiler, the Python packages and the converted model (421 GB, from [our page](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4)).
 They build the engine, its kernel libraries and the program that computes experts on the processor. `scripts/install.sh --convert` makes the same files, byte for byte, from the
 original checkpoint instead; that takes 429 GB more. Each step alone, the settings and what to do when something fails: [RUNNING.md](RUNNING.md).
@@ -141,7 +141,7 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 - **A processor with AVX2, FMA and F16C, and fast memory.** An expert that is not on the cards is 18.2 MB to read. How fast the memory gives them to the cores sets the speed of writing more than anything else in the host:
   [other machines](docs/other-machines.md).
 - **An NVIDIA driver from 550 to 580.** 580 is the last series for the V100. Compiler and Python packages come with the scripts.
-- **Drive**: 30 GB for the build and 421 GB for the converted model; with `--convert` 429 GB more for the checkpoint until it is converted.
+- **Drive**: an SSD, best an NVMe, with 30 GB for the build and 421 GB for the converted model; with `--convert` 429 GB more for the checkpoint until it is converted, on any drive.
 
 ## What is in this repository
 
