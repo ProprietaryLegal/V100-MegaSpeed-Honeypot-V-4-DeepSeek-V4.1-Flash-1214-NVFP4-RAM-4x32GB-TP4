@@ -1,6 +1,6 @@
 # Credits
 
-DeepSeek Megaspeed Honeypot V-4 is PLI Labs' work: the store of all experts in host memory in the cards' own order, the processor's kernel and the words between it and the cards, the pool of places on the cards and the rule that fills it,
+V100 Megaspeed Honeypot V-4 for DeepSeek is PLI Labs' work: the store of all experts in host memory in the cards' own order, the processor's kernel and the words between it and the cards, the pool of places on the cards and the rule that fills it,
 the reading of long prompts beside it, most SM70 kernels of a round and of a prompt, the converter, the scripts and the measurements. It stands on the projects below. If we have missed or
 misdescribed anyone's contribution, open an issue and it will be corrected.
 
