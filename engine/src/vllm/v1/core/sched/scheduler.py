@@ -1625,10 +1625,7 @@ class Scheduler(SchedulerInterface):
             len(self.running) < self.max_num_running_reqs
             and self._pause_state == PauseState.UNPAUSED,
             self.current_step + 1,
-            any(
-                admission(r) is Admission.EXCLUSIVE
-                for r in itertools.chain(self.waiting, self.skipped_waiting)
-            ),
+            self._v41_drains(),
             len(self.running) + len(self.waiting) + len(self.skipped_waiting),
             self._v41_clock(),
         )
@@ -1935,6 +1932,16 @@ class Scheduler(SchedulerInterface):
         )
         return read_slices.ReadSlices(layout, ms, envs.VLLM_V41_READ_SLICES_CALM)
 
+    def _v41_drains(self) -> bool:
+        """The server empties for a request with structured output once it has
+        waited longest. One that came before it and shares the server goes
+        first: neither kind waits for good behind the other."""
+        waiting = [*self.waiting, *self.skipped_waiting]
+        return bool(waiting) and (
+            admission(min(waiting, key=lambda r: r.arrival_time))
+            is Admission.EXCLUSIVE
+        )
+
     def _v41_begin_step(self, token_budget: int) -> int:
         """Choose the step's request; returns the step's token budget."""
         multi = self.v41_multi_seq
@@ -1945,10 +1952,7 @@ class Scheduler(SchedulerInterface):
             multi.begin_cut(
                 multi.choice,
                 self.running,
-                any(
-                    admission(r) is Admission.EXCLUSIVE
-                    for r in itertools.chain(self.waiting, self.skipped_waiting)
-                ),
+                self._v41_drains(),
             )
             return token_budget
         multi.begin_step(
@@ -1957,10 +1961,7 @@ class Scheduler(SchedulerInterface):
             len(self.running) < self.max_num_running_reqs
             and self._pause_state == PauseState.UNPAUSED,
             self.current_step,
-            any(
-                admission(r) is Admission.EXCLUSIVE
-                for r in itertools.chain(self.waiting, self.skipped_waiting)
-            ),
+            self._v41_drains(),
             burst_waiting=(
                 tuple(self.waiting)
                 if multi.align_bursts

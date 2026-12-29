@@ -162,7 +162,7 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 - A bare "Hi" or "Hello" without a system prompt is now and then answered in Chinese (5 of 300 with random seeds). That is the model, not the installation.
 - The answers of two runs are not the same word for word: which expert the processor computes and which the cards depends on what was on the cards, and the two round differently.
 - If one card stands still for more than five minutes, the server ends with an error.
-- A long prompt can wait a long time beside clients that send short prompts without a pause (read in the scheduler, not measured on this build).
+- A long prompt lets three newcomers go first; after that one piece of it, up to 16,368 tokens, is read before each further newcomer. So clients that never pause slow it down, but it is read to its end. Seen with the real scheduler and stand-ins for the cards, not measured on the cards.
 - The speed of writing above 256K tokens, and hours of use by several people, were not measured.
 
 ## Related builds and research
