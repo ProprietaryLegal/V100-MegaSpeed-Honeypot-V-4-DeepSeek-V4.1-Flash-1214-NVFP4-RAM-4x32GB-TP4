@@ -47,6 +47,24 @@ def test_the_8_bit_matrices_have_one_name_and_are_those_the_engine_takes() -> No
     assert ours == {name: (int(n), int(k)) for name, n, k in re.findall(r'Matrix\("([\w.]+)", (\d+), (\d+), [01]\)', engine)}
 
 
+def rows(name: str) -> list[list[str]]:
+    return [line.split() for line in (ROOT / "config" / name).read_text().splitlines() if line and not line.startswith("#")]
+
+
+def test_the_ready_model_is_what_the_conversion_makes() -> None:
+    ready = {name: digest for _, _, _, name, _, digest in rows("model.txt")}
+    made = {name: digest for digest, name in rows("converted.sha256")} | {f"experts/{name}": digest for digest, name in rows("experts.sha256")}
+    copied = {name: digest for _, _, _, name, _, digest in rows("weights.txt")}
+    taken = {"base/config.json": "deepseek-config.json", "coarse-head/guess6.pt": "guess6.pt"}
+    taken |= {f"base/{name}": name for name in ("tokenizer.json", "tokenizer_config.json", "model.safetensors.index.json")}
+    taken |= {f"drafter/model-000{n}-of-00048.safetensors": f"model-000{n}-of-00048.safetensors" for n in (44, 45, 46)}
+    made |= {name: copied[source] for name, source in taken.items()}
+    assert {name: ready.get(name) for name in made} == made
+    # The rest are the small files the converters write beside them.
+    assert ready.keys() - made.keys() == {"coarse-head/guess6.sha256", "drafter/config.json", "drafter/model.safetensors.index.json", "engram.json", "experts/manifest.json"}
+    assert len({(repository, revision) for repository, revision, *_ in rows("model.txt")}) == 1
+
+
 # Of the four Engram hash tables: where they lie in dense.gguf, their bytes, and the sha256 of the same bytes in the files ISTA-DASLab published.
 HASH_TABLES = {"token map": (5315200, 517120, "c60a86322ec17b4142bfef3c57a8d81fb428550cdf487f88a4320cb59fe46481"), "primes": (5832320, 384, "ed542f58c4b3593c4120e899620231785b695dfc61bcc3d04b61b113abd9cf9e"),
                "offsets": (5832704, 384, "edf229962df441c86f9c20cbc126579dd548421e231250b146ee6f5bea0b2f8b"), "multipliers": (5833088, 64, "7345f44ec93e965df6581af59c78a5dd6efba7be2e855486450a6594d7ebd7c6")}

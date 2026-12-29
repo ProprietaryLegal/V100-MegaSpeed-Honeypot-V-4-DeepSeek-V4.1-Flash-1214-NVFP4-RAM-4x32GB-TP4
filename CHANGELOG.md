@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-29: the converted model, ready to download
+
+`scripts/install.sh` now downloads the 421 GB the server reads from our Hugging Face page and checks every file, so an install needs neither the 429 GB checkpoint nor the
+conversion. `scripts/install.sh --convert` makes the same files from the checkpoint, as before. A model that is converted already stays as it is.
+
 ## 2026-12-29: the coarse head is off
 
 `VLLM_V41_GUESS6` is no longer set. In the kernel test it makes a writing round 0.06 ms shorter, but fewer of its guesses are kept: for the same words the server took 1.74 % more rounds (standard error
