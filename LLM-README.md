@@ -2132,8 +2132,7 @@ Speculative sampling by Leviathan et al. and Chen et al. Coupled draws follow Te
 
 **Source** `engine/src/csrc/v41guess6/guess6.cu`, `engine/src/csrc/v41guess6/card.h` and `engine/src/vllm/models/deepseek_v41/guess6.py`.
 
-**Switch** `scripts/engine_env.sh` sets `VLLM_V41_GUESS6=$MODEL_DIR/coarse-head/guess6.pt`.
-Remove that assignment to score the full head.
+**Switch** Off since 2026-12-29, so the full head is scored. To turn it on add `VLLM_V41_GUESS6=$MODEL_DIR/coarse-head/guess6.pt` to `scripts/engine_env.sh`.
 Requires `VLLM_V41_DRAFT_TOKENS=1` and `VLLM_V41_MAX_COUPLING=1`.
 
 **Contract** Normalize FP32 [5,5120] and project through 768 int8 directions to FP16.
@@ -2147,6 +2146,7 @@ Contiguous 128-byte reads let a block reuse its Markov rows for all five draws.
 
 **Record** With V100 memory at 1,053 MHz, head and draw on four cards fell from 274.2 to 214.8 µs per round.
 Greedy agreement on 2,265 held-out positions was 77.13% versus 77.26% with the full head.
+In the server the same greedy words took 1.74% more rounds with it (standard error 0.41; 104 texts, two starts with it and two without).
 
 **Port** Check the file against the loaded head.
 Remap the Volta MMA lanes and keep all 43 blocks resident per rank with about 94 KB shared memory each.

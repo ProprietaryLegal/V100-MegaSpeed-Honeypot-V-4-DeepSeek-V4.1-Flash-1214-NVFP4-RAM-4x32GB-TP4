@@ -79,7 +79,7 @@ maker's 4-bit form of DeepSeek's):
 | `DeepSeek-V4.1-Flash-1214-dense8.safetensors` | six matrices of every layer: `wq_b`, `wo_a`, `wo_b` of the attention, `w1`, `w2`, `w3` of the shared expert | [`convert/dense8.py`](convert/dense8.py): DeepSeek's own bytes, FP8 with one power of two per 32 x 32, copied; the server compares their checksums at every start |
 | `dense.gguf` | every other weight | [`convert/dense.py`](convert/dense.py): Q8_0 and Q5_K by ggml's own quantizer, the rest exact. It holds the six matrices too, in 5 bits; the server passes over them |
 | `drafter/` | the DSpark drafter | [`convert/drafter.py`](convert/drafter.py): its shards as they are, with a configuration of their own |
-| `coarse-head/` | a table of 55 MB that `scripts/weights.sh` fetches from our model page | as it is. It ranks the words of a guess, and only the leaders get their exact score from the drafter's output head. It was made from that head and public texts, and changes how many guesses are kept, not the probabilities of the text |
+| `coarse-head/` | a table of 55 MB that `scripts/weights.sh` fetches from our model page | as it is. It ranks the words of a guess, and only the leaders get their exact score from the drafter's output head. It was made from that head and public texts, and changes how many guesses are kept, not the probabilities of the text. Not used since 2026-12-29: the extra rounds cost more time than it saved ([CHANGELOG](CHANGELOG.md)) |
 
 The tokenizer, the names and shapes in `dense.gguf` and four small integer tables come from a published GGUF of the model's sister release. They are in this repository (`config/template.gguf.xz`), without any weight.
 

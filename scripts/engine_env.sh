@@ -10,7 +10,6 @@ source "$ROOT/config/engine.env"
 VLLM_V41_CARD_LIMIT_MIB=$CARD_LIMIT_MIB
 VLLM_V41_RAM_DIR=$RAM_DIR
 VLLM_V41_RAM_DRAFT_EXPERTS=$ROOT/config/draft-experts.json  # which of the drafter's 384 experts the cards keep; chosen from public texts
-VLLM_V41_GUESS6=$MODEL_DIR/coarse-head/guess6.pt
 VLLM_V41_DENSE8=$MODEL_DIR/DeepSeek-V4.1-Flash-1214-dense8.safetensors
 VLLM_V41K_LIB=$BUILD_DIR/bench/v41k/build/v41k.so
 VLLM_V41_INDEX_TILED_LIB=$BUILD_DIR/bench/v41idx/build/v41idx.so

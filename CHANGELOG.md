@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-29: the coarse head is off
+
+`VLLM_V41_GUESS6` is no longer set. In the kernel test it makes a writing round 0.06 ms shorter, but fewer of its guesses are kept: for the same words the server took 1.74 % more rounds (standard error
+0.41; 104 greedy answers, two starts with it and two without, compared as far as the answers agree, on average their first 38 of 300 tokens). Worked out from the rounds, one chat writes about 1 % faster
+without it. The clock does not show that: the two starts with it were even slightly faster, 111.3 and 112.2 tokens a second against 111.0 and 111.4, within what two equal starts differ by (up to 0.78 %).
+The speeds in the README were measured with it on. The kernel and its file stay in the package.
+To pick up the change: `git pull`, then `scripts/stop.sh` and `scripts/start.sh`.
+
 ## 2026-12-28: new name
 
 This build is now the **V100 Megaspeed Honeypot V-4**; the number is the number of cards. It was called Volta 4X AmPLIfy. GitHub leads old links and old clones to the new address; the code and the settings are the same.
