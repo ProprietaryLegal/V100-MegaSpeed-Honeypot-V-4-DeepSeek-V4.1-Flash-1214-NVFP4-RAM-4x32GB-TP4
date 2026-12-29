@@ -17,7 +17,7 @@ BUDGET, SKIP, LONG = 4092, 3072, 3
 def read(rows, short, cached=128000):
     me = SimpleNamespace(
         turn_chunks=LONG, short_turn=short, turn_skip_rows=SKIP, token_budget=BUDGET,
-        first_left={}, cuts={}, wide=0, known=0,
+        first_left={}, cuts={}, wide=0, _known=lambda request: 0,
     )
     request = SimpleNamespace(request_id="r", num_tokens=cached + rows)
     at, cuts = cached, []
