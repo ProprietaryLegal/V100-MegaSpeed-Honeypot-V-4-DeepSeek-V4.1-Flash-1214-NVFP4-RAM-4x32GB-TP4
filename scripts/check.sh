@@ -59,6 +59,7 @@ for drive in "${!want[@]}"; do
 done
 
 if [ -n "$cards" ] && [ -x "$PY" ] && [ -e "$VENV/.packages" ] && [ -z "$quick" ]; then
+  "$PY" -I -c 'import torch' 2> /dev/null || true  # once before the clock starts: read from a slow drive that alone takes a minute or two
   busy=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader -i "$cards" | wc -l)
   if [ "$busy" != 0 ]; then echo "note     the cards are in use by $busy programs; whether they reach each other was not tried"
   elif said=$(env -u LD_LIBRARY_PATH CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES="$cards" timeout 120 "$PY" -I "$ROOT/scripts/links.py" 2>&1); then
