@@ -41,6 +41,7 @@ misdescribed anyone's contribution, open an issue and it will be corrected.
 - **OpenMMLab**: the TurboMind dense multiply library of lmdeploy (Apache-2.0), carried in the engine under `csrc/sm70_turbomind/lmdeploy/`.
 - **vLLM** ([vllm-project/vllm](https://github.com/vllm-project/vllm), Apache-2.0): the serving engine underneath. The detokenizer's tail is [#67153](https://github.com/vllm-project/vllm/pull/67153) with the docstring of
   [#68780](https://github.com/vllm-project/vllm/pull/68780), as carried to 1Cat-vLLM in [#1824](https://github.com/1CatAI/1Cat-vLLM/pull/1824).
+  The repaired reader of tool calls takes over ideas and cases from [#73873](https://github.com/vllm-project/vllm/pull/73873), [#77958](https://github.com/vllm-project/vllm/pull/77958), [#71698](https://github.com/vllm-project/vllm/pull/71698) and [#52645](https://github.com/vllm-project/vllm/pull/52645); the header for a chat with only a system message follows [#77451](https://github.com/vllm-project/vllm/pull/77451).
 - **NVIDIA**: the CUDA toolkit, CUTLASS (BSD-3-Clause) and NCCL; the order in which NCCL adds is reproduced by one of our sums, no NCCL code is copied.
 - The rule by which a sampled guess is kept: speculative sampling, Leviathan et al. ([arXiv 2211.17192](https://arxiv.org/abs/2211.17192)) and Chen et al. ([arXiv 2302.01318](https://arxiv.org/abs/2302.01318)); the rule by which the five guesses of a round are judged
   together (`VLLM_V41_BLOCK_CHECK`): block verification, Sun et al. ([arXiv 2403.10444](https://arxiv.org/abs/2403.10444)). The kernels are our own.
