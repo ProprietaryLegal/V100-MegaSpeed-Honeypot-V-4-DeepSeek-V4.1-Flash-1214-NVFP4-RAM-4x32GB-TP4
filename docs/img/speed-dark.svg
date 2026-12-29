@@ -1,94 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-label="DeepSeek-V4.1-Flash-1214 on four V100 cards, one chat">
-<rect width="880" height="380" fill="#191919"/>
-<text x="24.0" y="34.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">DeepSeek-V4.1-Flash-1214 on four V100 cards, one chat</text>
-<text x="24.0" y="56.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#9c9c9c" text-anchor="start" font-weight="400">Tokens per second</text>
-<rect x="24.0" y="73" width="12" height="12" rx="2" fill="#338ced"/>
-<text x="42.0" y="83.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Code</text>
-<rect x="90.0" y="73" width="12" height="12" rx="2" fill="#e76624"/>
-<text x="108.0" y="83.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Prose</text>
-<rect x="163.0" y="73" width="12" height="12" rx="2" fill="#00a888"/>
-<text x="181.0" y="83.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Legal</text>
-<text x="56.0" y="112.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Writing, by kind of text</text>
-<line x1="56" x2="256" y1="308.0" y2="308.0" stroke="#333333"/>
-<text x="50.0" y="312.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
-<line x1="56" x2="256" y1="248.5" y2="248.5" stroke="#333333"/>
-<text x="50.0" y="252.5" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">50</text>
-<line x1="56" x2="256" y1="189.0" y2="189.0" stroke="#333333"/>
-<text x="50.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">100</text>
-<line x1="56" x2="256" y1="129.5" y2="129.5" stroke="#333333"/>
-<text x="50.0" y="133.5" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">150</text>
-<text x="156.0" y="346.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">short prompts, median</text>
-<text x="81.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">Code</text>
-<path fill="#338ced" d="M69.0,308 v-153.8 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v153.8 z"/>
-<text stroke="#191919" stroke-width="4" paint-order="stroke" x="81.0" y="144.2" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#efefef" text-anchor="middle" font-weight="600">133</text>
-<text x="131.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">Prose</text>
-<path fill="#e76624" d="M119.0,308 v-131.7 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v131.7 z"/>
-<text stroke="#191919" stroke-width="4" paint-order="stroke" x="131.0" y="166.3" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#efefef" text-anchor="middle" font-weight="600">114</text>
-<text x="181.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">Reasoning</text>
-<path fill="#9c9c9c" d="M169.0,308 v-153.9 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v153.9 z"/>
-<text stroke="#191919" stroke-width="4" paint-order="stroke" x="181.0" y="144.1" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#efefef" text-anchor="middle" font-weight="600">133</text>
-<text x="231.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">Legal</text>
-<path fill="#00a888" d="M219.0,308 v-136.7 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v136.7 z"/>
-<text stroke="#191919" stroke-width="4" paint-order="stroke" x="231.0" y="161.3" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#efefef" text-anchor="middle" font-weight="600">118</text>
-<text x="330.0" y="112.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Writing, by length of the prompt</text>
-<line x1="330" x2="550" y1="308.0" y2="308.0" stroke="#333333"/>
-<text x="324.0" y="312.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
-<line x1="330" x2="550" y1="249.4" y2="249.4" stroke="#333333"/>
-<text x="324.0" y="253.4" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">50</text>
-<line x1="330" x2="550" y1="190.8" y2="190.8" stroke="#333333"/>
-<text x="324.0" y="194.8" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">100</text>
-<line x1="330" x2="550" y1="132.2" y2="132.2" stroke="#333333"/>
-<text x="324.0" y="136.2" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">150</text>
-<text x="440.0" y="346.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">prompt, tokens</text>
-<text x="330.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1K</text>
-<text x="374.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8K</text>
-<text x="418.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">32K</text>
-<text x="462.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">64K</text>
-<text x="506.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">128K</text>
-<text x="550.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">256K</text>
-<polyline fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="330.0,164.2 374.0,155.3 418.0,159.2 462.0,150.1 506.0,181.7 550.0,161.5"/>
-<circle cx="330.0" cy="164.2" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="374.0" cy="155.3" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="418.0" cy="159.2" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="462.0" cy="150.1" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="506.0" cy="181.7" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="550.0" cy="161.5" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<polyline fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="330.0,175.8 374.0,179.5 418.0,189.2 462.0,189.5 506.0,183.0 550.0,188.1"/>
-<circle cx="330.0" cy="175.8" r="4" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="374.0" cy="179.5" r="4" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="418.0" cy="189.2" r="4" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="462.0" cy="189.5" r="4" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="506.0" cy="183.0" r="4" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="550.0" cy="188.1" r="4" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<polyline fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="330.0,179.2 374.0,181.9 418.0,183.5 462.0,172.3 506.0,189.3 550.0,180.2"/>
-<circle cx="330.0" cy="179.2" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="374.0" cy="181.9" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="418.0" cy="183.5" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="462.0" cy="172.3" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="506.0" cy="189.3" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="550.0" cy="180.2" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<text x="630.0" y="112.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#efefef" text-anchor="start" font-weight="600">Reading, by length of the prompt</text>
-<line x1="630" x2="850" y1="308.0" y2="308.0" stroke="#333333"/>
-<text x="624.0" y="312.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
-<line x1="630" x2="850" y1="262.4" y2="262.4" stroke="#333333"/>
-<text x="624.0" y="266.4" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">2,000</text>
-<line x1="630" x2="850" y1="216.7" y2="216.7" stroke="#333333"/>
-<text x="624.0" y="220.7" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">4,000</text>
-<line x1="630" x2="850" y1="171.1" y2="171.1" stroke="#333333"/>
-<text x="624.0" y="175.1" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="end" font-weight="400">6,000</text>
-<text x="740.0" y="346.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">prompt, tokens; mean of the three kinds</text>
-<text x="630.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">1K</text>
-<text x="674.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">8K</text>
-<text x="718.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">32K</text>
-<text x="762.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">64K</text>
-<text x="806.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">128K</text>
-<text x="850.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">256K</text>
-<polyline fill="none" stroke="#9c9c9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="630.0,294.8 674.0,241.1 718.0,162.5 762.0,174.5 806.0,152.7 850.0,150.1"/>
-<circle cx="630.0" cy="294.8" r="4" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<circle cx="674.0" cy="241.1" r="4" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<circle cx="718.0" cy="162.5" r="4" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<circle cx="762.0" cy="174.5" r="4" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<circle cx="806.0" cy="152.7" r="4" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<circle cx="850.0" cy="150.1" r="4" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="24.0" y="368.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#9c9c9c" text-anchor="start" font-weight="400">Measured 2026-12-26 with scripts/bench.sh; all conditions beside the tables</text>
+<rect width="880" height="380" fill="#00274c"/>
+<text x="24.0" y="34.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#ffffff" text-anchor="start" font-weight="600">DeepSeek-V4.1-Flash-1214 on four V100 cards, one chat</text>
+<text x="24.0" y="56.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#b9cbe0" text-anchor="start" font-weight="400">Tokens per second</text>
+<rect x="24.0" y="73" width="12" height="12" rx="2" fill="#ffcb05"/>
+<text x="42.0" y="83.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#b9cbe0" text-anchor="start" font-weight="400">Code</text>
+<rect x="90.0" y="73" width="12" height="12" rx="2" fill="#4f9be6"/>
+<text x="108.0" y="83.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#b9cbe0" text-anchor="start" font-weight="400">Prose</text>
+<rect x="163.0" y="73" width="12" height="12" rx="2" fill="#ffffff"/>
+<text x="181.0" y="83.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#b9cbe0" text-anchor="start" font-weight="400">Legal</text>
+<text x="56.0" y="112.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Writing, by kind of text</text>
+<line x1="56" x2="256" y1="308.0" y2="308.0" stroke="#1f4b7a"/>
+<text x="50.0" y="312.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">0</text>
+<line x1="56" x2="256" y1="248.5" y2="248.5" stroke="#1f4b7a"/>
+<text x="50.0" y="252.5" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">50</text>
+<line x1="56" x2="256" y1="189.0" y2="189.0" stroke="#1f4b7a"/>
+<text x="50.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">100</text>
+<line x1="56" x2="256" y1="129.5" y2="129.5" stroke="#1f4b7a"/>
+<text x="50.0" y="133.5" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">150</text>
+<text x="156.0" y="346.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">short prompts, median</text>
+<text x="81.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">Code</text>
+<path fill="#ffcb05" d="M69.0,308 v-153.8 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v153.8 z"/>
+<text stroke="#00274c" stroke-width="4" paint-order="stroke" x="81.0" y="144.2" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">133</text>
+<text x="131.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">Prose</text>
+<path fill="#4f9be6" d="M119.0,308 v-131.7 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v131.7 z"/>
+<text stroke="#00274c" stroke-width="4" paint-order="stroke" x="131.0" y="166.3" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">114</text>
+<text x="181.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">Reasoning</text>
+<path fill="#b9cbe0" d="M169.0,308 v-153.9 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v153.9 z"/>
+<text stroke="#00274c" stroke-width="4" paint-order="stroke" x="181.0" y="144.1" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">133</text>
+<text x="231.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">Legal</text>
+<path fill="#ffffff" d="M219.0,308 v-136.7 q0,-4.0 4.0,-4.0 h16.0 q4.0,0 4.0,4.0 v136.7 z"/>
+<text stroke="#00274c" stroke-width="4" paint-order="stroke" x="231.0" y="161.3" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">118</text>
+<text x="330.0" y="112.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Writing, by length of the prompt</text>
+<line x1="330" x2="550" y1="308.0" y2="308.0" stroke="#1f4b7a"/>
+<text x="324.0" y="312.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">0</text>
+<line x1="330" x2="550" y1="249.4" y2="249.4" stroke="#1f4b7a"/>
+<text x="324.0" y="253.4" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">50</text>
+<line x1="330" x2="550" y1="190.8" y2="190.8" stroke="#1f4b7a"/>
+<text x="324.0" y="194.8" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">100</text>
+<line x1="330" x2="550" y1="132.2" y2="132.2" stroke="#1f4b7a"/>
+<text x="324.0" y="136.2" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">150</text>
+<text x="440.0" y="346.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">prompt, tokens</text>
+<text x="330.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">1K</text>
+<text x="374.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">8K</text>
+<text x="418.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">32K</text>
+<text x="462.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">64K</text>
+<text x="506.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">128K</text>
+<text x="550.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">256K</text>
+<polyline fill="none" stroke="#ffcb05" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="330.0,164.2 374.0,155.3 418.0,159.2 462.0,150.1 506.0,181.7 550.0,161.5"/>
+<circle cx="330.0" cy="164.2" r="4" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="374.0" cy="155.3" r="4" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="418.0" cy="159.2" r="4" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="462.0" cy="150.1" r="4" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="506.0" cy="181.7" r="4" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="550.0" cy="161.5" r="4" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<polyline fill="none" stroke="#4f9be6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="330.0,175.8 374.0,179.5 418.0,189.2 462.0,189.5 506.0,183.0 550.0,188.1"/>
+<circle cx="330.0" cy="175.8" r="4" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="374.0" cy="179.5" r="4" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="418.0" cy="189.2" r="4" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="462.0" cy="189.5" r="4" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="506.0" cy="183.0" r="4" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="550.0" cy="188.1" r="4" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<polyline fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="330.0,179.2 374.0,181.9 418.0,183.5 462.0,172.3 506.0,189.3 550.0,180.2"/>
+<circle cx="330.0" cy="179.2" r="4" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="374.0" cy="181.9" r="4" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="418.0" cy="183.5" r="4" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="462.0" cy="172.3" r="4" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="506.0" cy="189.3" r="4" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="550.0" cy="180.2" r="4" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<text x="630.0" y="112.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">Reading, by length of the prompt</text>
+<line x1="630" x2="850" y1="308.0" y2="308.0" stroke="#1f4b7a"/>
+<text x="624.0" y="312.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">0</text>
+<line x1="630" x2="850" y1="262.4" y2="262.4" stroke="#1f4b7a"/>
+<text x="624.0" y="266.4" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">2,000</text>
+<line x1="630" x2="850" y1="216.7" y2="216.7" stroke="#1f4b7a"/>
+<text x="624.0" y="220.7" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">4,000</text>
+<line x1="630" x2="850" y1="171.1" y2="171.1" stroke="#1f4b7a"/>
+<text x="624.0" y="175.1" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="end" font-weight="400">6,000</text>
+<text x="740.0" y="346.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">prompt, tokens; mean of the three kinds</text>
+<text x="630.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">1K</text>
+<text x="674.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">8K</text>
+<text x="718.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">32K</text>
+<text x="762.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">64K</text>
+<text x="806.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">128K</text>
+<text x="850.0" y="326.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#b9cbe0" text-anchor="middle" font-weight="400">256K</text>
+<polyline fill="none" stroke="#b9cbe0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="630.0,294.8 674.0,241.1 718.0,162.5 762.0,174.5 806.0,152.7 850.0,150.1"/>
+<circle cx="630.0" cy="294.8" r="4" fill="#b9cbe0" stroke="#00274c" stroke-width="2"/>
+<circle cx="674.0" cy="241.1" r="4" fill="#b9cbe0" stroke="#00274c" stroke-width="2"/>
+<circle cx="718.0" cy="162.5" r="4" fill="#b9cbe0" stroke="#00274c" stroke-width="2"/>
+<circle cx="762.0" cy="174.5" r="4" fill="#b9cbe0" stroke="#00274c" stroke-width="2"/>
+<circle cx="806.0" cy="152.7" r="4" fill="#b9cbe0" stroke="#00274c" stroke-width="2"/>
+<circle cx="850.0" cy="150.1" r="4" fill="#b9cbe0" stroke="#00274c" stroke-width="2"/>
+<text x="24.0" y="368.0" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" fill="#b9cbe0" text-anchor="start" font-weight="400">Measured 2026-12-26 with scripts/bench.sh; all conditions beside the tables</text>
 </svg>

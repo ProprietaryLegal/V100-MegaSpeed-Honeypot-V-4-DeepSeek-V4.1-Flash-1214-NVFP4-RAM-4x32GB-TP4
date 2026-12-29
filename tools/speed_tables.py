@@ -24,8 +24,8 @@ KINDS = ("code", "prose", "legal")  # of long prompts, in the order of their col
 SHORT = ("code", "prose", "reasoning", "legal")
 EXPERTS, LAYERS = 15360, 40
 FONT = "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-THEMES = {"light": {"surface": "#ffffff", "ink": "#191919", "ink2": "#666666", "grid": "#e6e6e6", "series": ("#257de0", "#f47230", "#00b894")},
-          "dark": {"surface": "#191919", "ink": "#efefef", "ink2": "#9c9c9c", "grid": "#333333", "series": ("#338ced", "#e76624", "#00a888")}}
+# PLI Labs' maize and blue, the same on a light and on a dark page
+THEMES = {name: {"surface": "#00274c", "ink": "#ffffff", "ink2": "#b9cbe0", "grid": "#1f4b7a", "series": ("#ffcb05", "#4f9be6", "#ffffff")} for name in ("light", "dark")}
 Row = dict[str, object]
 
 
@@ -323,7 +323,7 @@ def pictures(b: Bench, provisional: bool) -> dict[str, str]:
             single.out.clear()
             medians = [statistics.median(rates([r for r in b.of("kinds") if r["kind"] == k])) for k in short]
             single.bars(56, 200, 128, 308, "Writing, by kind of text", [k.capitalize() for k in short], [medians], "short prompts, median", max(medians))
-            for j, k in enumerate(short):  # a kind has one colour in the whole picture; reasoning has no line, so it is grey
+            for j, k in enumerate(short):  # a kind has one colour in the whole picture; reasoning has no line, so it is the quiet one
                 single.out = _recolour(single.out, j, th["series"][KINDS.index(k)] if k in KINDS else th["ink2"])
             p.out += single.out
             p.lines(330, 220, 128, 308, "Writing, by length of the prompt", [K(n) for n in sizes],
