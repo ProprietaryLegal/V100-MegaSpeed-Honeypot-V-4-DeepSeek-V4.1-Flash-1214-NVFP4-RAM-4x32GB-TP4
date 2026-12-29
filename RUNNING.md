@@ -12,8 +12,8 @@ cp config/settings.env.example config/settings.env     # folders, port, cards: c
 scripts/install.sh                                     # every step below, one after the other, to an answering server
 ```
 
-`install.sh` can be stopped at any time and started again; a finished step is not done twice. A download that breaks off now and then can be left to itself:
-`until scripts/model.sh; do sleep 60; done`. `scripts/install.sh --convert` makes the model from the original checkpoint instead of downloading it ready. The same by hand:
+`install.sh` can be stopped at any time and started again, with `--convert` if you began with it; a finished step is not done twice. A download that breaks off now and then can be left to itself:
+`until scripts/model.sh; do sleep 60; done`, with `--convert` the same with `scripts/weights.sh`. `scripts/install.sh --convert` makes the model from the original checkpoint instead of downloading it ready. The same by hand:
 
 | Step | What it does | Needs |
 |---|---|---|

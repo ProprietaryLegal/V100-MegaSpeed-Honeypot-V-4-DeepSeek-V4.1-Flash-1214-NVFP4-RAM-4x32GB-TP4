@@ -1,4 +1,5 @@
-"""scripts/convert.sh after a download of the ready model that was broken off: the small lists can be there without the large files."""
+"""A download of the ready model that was broken off: convert.sh afterwards finds small lists without the large files, and no file that was never checked."""
+import hashlib
 import os
 import subprocess
 from pathlib import Path
@@ -41,3 +42,25 @@ def test_a_list_alone_is_no_model(tmp_path: Path, lost: str, made: set[str]) -> 
     program(tmp_path / "bin/df", "echo Avail; echo 9999\n")
     subprocess.run(["bash", tmp_path / "scripts/convert.sh"], check=True, env={**os.environ, "PATH": f"{tmp_path / 'bin'}:{os.environ['PATH']}"})
     assert set((tmp_path / "called").read_text().split()) - {"drafter.py"} == made
+
+
+def test_a_download_has_no_name_before_its_checksum(tmp_path: Path) -> None:
+    """Broken off while the checksum is computed. convert.sh takes a file that has its name, so this one must not have it yet."""
+    for name in ("scripts/common.sh", "scripts/model.sh"):
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_bytes((ROOT / name).read_bytes())
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/settings.env").write_bytes((ROOT / "config/settings.env.example").read_bytes())
+    text = b"what the page gives"
+    (tmp_path / "config/model.txt").write_text(f"us/model main list.json experts/manifest.json {len(text)} {hashlib.sha256(text).hexdigest()}\n")
+    program(tmp_path / "bin/curl", f'echo >> "{tmp_path}/downloads"\nwhile [ "$1" != -o ]; do shift; done\nprintf "{text.decode()}" > "$2"\n')
+    program(tmp_path / "bin/sha256sum", "kill -KILL 0\n")  # ends model.sh and all it started
+    run = {"args": ["bash", tmp_path / "scripts/model.sh"], "env": {**os.environ, "PATH": f"{tmp_path / 'bin'}:{os.environ['PATH']}"}, "start_new_session": True}
+    file = tmp_path / "models/converted/experts/manifest.json"
+    assert subprocess.run(**run).returncode == -9
+    assert file.with_name("manifest.json.part").read_bytes() == text
+    assert not file.exists()
+    (tmp_path / "bin/sha256sum").unlink()
+    subprocess.run(**run, check=True)
+    assert file.read_bytes() == text and file.with_name("manifest.json.ok").exists()
+    assert (tmp_path / "downloads").read_text() == "\n"  # the second start went on with what lay there

@@ -18,9 +18,10 @@ question in a chat of that length gets its first word after a third of a second:
 ## Run it
 
 ```sh
+sudo apt-get update && sudo apt-get install -y git      # Ubuntu 24.04
 git clone https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4 honeypot-v-4
 cd honeypot-v-4
-sudo apt-get update && sudo apt-get install -y $(cat config/apt-packages.txt)      # Ubuntu 24.04
+sudo apt-get install -y $(cat config/apt-packages.txt)
 scripts/install.sh      # check, compiler, engine, model, start, smoke test
 ```
 
@@ -37,7 +38,7 @@ If a kernel fails to build, gives wrong answers or runs slowly, see [LLM-README.
 another one. On our four cards `scripts/start.sh` had the server ready after three minutes, with the experts already in memory; it passed `scripts/smoke.sh` and gave the figures below. The same server then answered 300 greetings with random
 seeds, chats that go on, JSON forms, tools, stop words and cut answers as it should, and named the lines hidden in prompts of 5,000 to 40,000 tokens and in three chats of 523,000 tokens at once. In the same empty Ubuntu on the other
 machine `scripts/weights.sh` then fetched all 429 GB and `scripts/convert.sh` ran from end to end, in three hours and two: every file of the model has the sha256 that `config/` lists, and a second start of each script found nothing left to do.
-The converted model has been ready to download since 2026-12-27: all 176 files on our page have the size and sha256 that `config/model.txt` lists, and `scripts/model.sh` was tried with the small ones, broken off and with a damaged file too. Not run: the whole download, and a start from it.
+The converted model has been ready to download since 2026-12-27: the 176 files that `config/model.txt` lists lie on our page with that size and sha256, and `scripts/model.sh` was tried with the small ones, broken off and with a damaged file too. Not run: the whole download, and a start from it.
 Not run: the server on any other machine, processor, memory or driver than ours; hours of use by several people.
 <!-- tested:end -->
 
@@ -136,6 +137,7 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 
 - **Four Tesla V100-SXM2 with 32 GB on one NVLink board.** PCIe cards, 16 GB cards and boards with missing links do not work; `scripts/check.sh` says which. Cooling that holds every card under load.
 - **Memory: 260 GiB for the experts**, about 48 free for the server (ours took some 20 of them), and 103 more if the Engram tables (a part of the model that is read a few rows at a time) shall lie in memory too instead of on the drive.
+  The experts lie in `/dev/shm`, which Linux limits to half of the memory: with less than 520 GiB raise the limit first ([one command](RUNNING.md#what-you-need)).
 - **A processor with AVX2, FMA and F16C, and fast memory.** An expert that is not on the cards is 18.2 MB to read. How fast the memory gives them to the cores sets the speed of writing more than anything else in the host:
   [other machines](docs/other-machines.md).
 - **An NVIDIA driver from 550 to 580.** 580 is the last series for the V100. Compiler and Python packages come with the scripts.

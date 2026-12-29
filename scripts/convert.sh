@@ -7,7 +7,7 @@ need_commands git gcc-14 g++-14 nproc flock
 if ! [ -f "$MODEL_DIR/complete" ]; then
   while read -r _ _ _ name _; do [ -e "$CHECKPOINT_DIR/$name.ok" ] || die "$name is missing or was not checked in $CHECKPOINT_DIR; run scripts/weights.sh first"; done < <(grep -v '^#' "$ROOT/config/weights.txt")
   mkdir -p "$MODEL_DIR/base" "$BUILD_DIR/logs"
-  exec 9> "$MODEL_DIR/.lock"; flock -n 9 || { [ $? = 1 ] && die "another conversion is at work in $MODEL_DIR"; die "files cannot be locked in $MODEL_DIR; name a folder on a drive of this machine in config/settings.env"; }
+  exec 9> "$MODEL_DIR/.lock"; flock -n 9 || { [ $? = 1 ] && die "another conversion or a download is at work in $MODEL_DIR"; die "files cannot be locked in $MODEL_DIR; name a folder on a drive of this machine in config/settings.env"; }
   have=$(holds "$MODEL_DIR")
   need_space "$MODEL_DIR" $((have < 424 ? 424 - have : 0)) "the converted model"
   cores=$(nproc)  # before the next line: with OMP_NUM_THREADS=1 nproc answers 1

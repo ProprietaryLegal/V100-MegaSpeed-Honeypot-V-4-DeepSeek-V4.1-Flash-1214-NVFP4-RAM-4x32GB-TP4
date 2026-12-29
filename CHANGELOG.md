@@ -3,7 +3,8 @@
 ## 2026-12-29: the converted model, ready to download
 
 `scripts/install.sh` now downloads the 421 GB the server reads from our Hugging Face page and checks every file, so an install needs neither the 429 GB checkpoint nor the
-conversion. `scripts/install.sh --convert` makes the same files from the checkpoint, as before. A model that is converted already stays as it is.
+conversion. `scripts/install.sh --convert` makes the same files from the checkpoint, as before. A model that is converted already stays as it is. If you have
+begun with the checkpoint, go on with `scripts/install.sh --convert`.
 
 ## 2026-12-29: the coarse head is off
 

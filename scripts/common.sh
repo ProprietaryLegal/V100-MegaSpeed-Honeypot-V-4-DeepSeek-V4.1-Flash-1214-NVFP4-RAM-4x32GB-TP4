@@ -50,7 +50,7 @@ need_space() {  # need_space FOLDER GB WHAT
 }
 
 fetch() {  # one line of a download list: repository, revision, path there, name here, bytes, sha256
-  local file=$DIR/$4
+  local file=$DIR/$4 there=$DIR/$4  # a downloaded file gets its name only when its checksum was right
   [ -e "$file.ok" ] && [ "$(stat -Lc %s "$file" 2> /dev/null)" = "$5" ] && return
   mkdir -p "$(dirname "$file")"
   if ! [ -f "$file" ]; then
@@ -58,14 +58,15 @@ fetch() {  # one line of a download list: repository, revision, path there, name
     if ! [ -f "$file.part" ] || [ "$(stat -c %s "$file.part")" -lt "$5" ]; then
       curl -fsSL --connect-timeout 60 --speed-limit 1000 --speed-time 120 -C - -o "$file.part" "https://huggingface.co/$1/resolve/$2/$3" || { echo "$4: the download stopped; start again to go on" >&2; return 1; }
     fi
-    mv "$file.part" "$file"
+    there=$file.part
   fi
-  [ "$(sha256sum < "$file" | cut -d' ' -f1)" = "$6" ] || { mv "$file" "$file.bad"; echo "$4 is not the published file; it is now $file.bad. Delete it and start again" >&2; return 1; }
+  [ "$(sha256sum < "$there" | cut -d' ' -f1)" = "$6" ] || { mv "$there" "$file.bad"; echo "$4 is not the published file; it is now $file.bad. Delete it and start again" >&2; return 1; }
+  [ "$there" = "$file" ] || mv "$there" "$file"
   touch "$file.ok"; echo "checked  $4"
 }
 fetch_list() {  # fetch_list LIST FOLDER WHAT: every file of the list into the folder, four at once; goes on where it was
   local list left; list=$(grep -v '^#' "$1"); mkdir -p "$2"
-  exec 9> "$2/.lock"; flock -n 9 || { [ $? = 1 ] && die "another download is at work in $2"; die "files cannot be locked in $2; name a folder on a drive of this machine in config/settings.env"; }
+  exec 9> "$2/.lock"; flock -n 9 || { [ $? = 1 ] && die "another download or a conversion is at work in $2"; die "files cannot be locked in $2; name a folder on a drive of this machine in config/settings.env"; }
   left=$(while read -r _ _ _ name bytes _; do f=$2/$name; [ -f "$f" ] || echo $((bytes - $(stat -Lc %s "$f.part" 2> /dev/null || echo 0))); done <<< "$list" | awk '{s += $1} END {print int(s / 1e9) + 1}')
   need_space "$2" "$left" "the rest of $3"
   export -f fetch; export DIR=$2
