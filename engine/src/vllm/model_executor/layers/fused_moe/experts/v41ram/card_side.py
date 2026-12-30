@@ -14,6 +14,8 @@ import numpy as np
 import torch
 from numpy.typing import NDArray
 
+from vllm.model_executor.kernels.v41_wait import WAIT_SECONDS
+
 from .bind import check
 from .books import Mark
 from .layout import EXPERTS, HIDDEN, LAYERS, RECORD, TOP
@@ -24,7 +26,7 @@ from .zone import Zone, aligned
 
 
 class CardSide:
-    def __init__(self, launches: PromptRows, stream: Stream, check: Callable[[], object], patience: float = 30.0) -> None:
+    def __init__(self, launches: PromptRows, stream: Stream, check: Callable[[], object], patience: float = WAIT_SECONDS) -> None:
         """``check``: raises when the processor's program or a card has written down a fault. ``patience``: seconds until a layer's routes
         must be there."""
         self.launches, self.pool, self.stream, self.device = launches, launches.arena, stream, stream.device

@@ -23,6 +23,7 @@ import torch
 from numpy.typing import NDArray
 
 from vllm.distributed.device_communicators.cuda_wrapper import CudaRTLibrary
+from vllm.model_executor.kernels.v41_wait import WAIT_SECONDS
 
 from .books import Mark
 from .layout import CARDS, EXPERTS, HIDDEN, TOP
@@ -136,7 +137,7 @@ class TurnSide:
     """prompt.Processor."""
 
     def __init__(
-        self, box: TurnBox, card: int, device: torch.device, bus_ms: Callable[[], float], check: Callable[[], object], patience: float = 30.0,
+        self, box: TurnBox, card: int, device: torch.device, bus_ms: Callable[[], float], check: Callable[[], object], patience: float = WAIT_SECONDS,
     ) -> None:
         """``bus_ms``: Stream.pace. ``check``: raises when the program or a card has written down a fault. ``patience``: seconds until a
         step's last answer must be there."""

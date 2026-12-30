@@ -23,6 +23,7 @@ import torch
 from numpy.typing import NDArray
 
 from vllm.distributed.device_communicators.cuda_wrapper import CudaRTLibrary
+from vllm.model_executor.kernels.v41_wait import WAIT_SECONDS
 
 from .arena import Arena
 from .layout import CARDS, EXPERTS, LAYERS, RECORD
@@ -32,7 +33,7 @@ from .store import Store
 if TYPE_CHECKING:
     from .round import Box
 
-PATIENCE = 120.0  # seconds: the longest wait for the keeper or for the three other workers
+PATIENCE = float(WAIT_SECONDS)
 SPARE = 24  # places: rule.h, Pace.spare
 _CALLS = ("cudaMemcpyAsync", "cudaEventCreateWithFlags", "cudaEventRecord", "cudaEventQuery", "cudaEventDestroy", "cudaStreamWaitEvent", "cudaSetDevice")
 

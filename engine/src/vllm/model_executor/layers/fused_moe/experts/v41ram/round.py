@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, NamedTuple
 import torch
 
 from vllm.distributed.device_communicators.cuda_wrapper import CudaRTLibrary
+from vllm.model_executor.kernels.v41_wait import WAIT_SECONDS
 
 from .arena import Arena
 from .bind import CardLibrary, check
@@ -39,8 +40,6 @@ if TYPE_CHECKING:
     from vllm.model_executor.kernels.v41choose6_bind import Live
 
 ROWS = 6
-WAIT_SECONDS = 10.0  # a wait for the processor longer than this is a fault. A round's turn takes half a millisecond; with a hundred threads of others on 24 processors
-# one took 0.54 s (measured): a machine with too much to do makes the server slow, it does not end it.
 _CLOCK_HZ = 1_530_000_000
 _MAPPED = 3  # cudaHostRegisterPortable | cudaHostRegisterMapped
 
