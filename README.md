@@ -164,7 +164,7 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 - The first start reads 289 GB of experts into memory. They stay there when the server stops, so the next start is quick; `scripts/stop.sh --all` frees the memory.
 - A bare "Hi" or "Hello" without a system prompt is now and then answered in Chinese (5 of 300 with random seeds). That is the model, not the installation.
 - The answers of two runs are not the same word for word: which expert the processor computes and which the cards depends on what was on the cards, and the two round differently.
-- If a worker dies or a step takes longer than the server allows (five minutes by default), the server stops with an error and sends no answer from that step.
+- If a worker dies or a step takes longer than the server allows (15 minutes by default), the server stops with an error and sends no answer from that step.
 - A long prompt lets three newcomers go first; after that one piece of it, up to 16,368 tokens, is read before each further newcomer. So clients that never pause slow it down, but it is read to its end: seen on the cards with 70,000 words beside two such clients.
 - The speed of writing above 256K tokens, and hours of use by several people, were not measured.
 
