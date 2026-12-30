@@ -175,6 +175,7 @@ def test_the_server_ends(tmp_path, errant):
     assert run.ended - erred < 30
     assert not run.left
     if how == "die":
+        assert f"VllmWorker-{who} (rank {who}, pid " in run.log
         return
     # nobody launches any more, then the cards finish what they hold, then all workers go at one stroke
     launched = [run.when(r, "launched") for r in range(2)]
@@ -221,6 +222,7 @@ def test_a_card_that_does_not_come(tmp_path, monkeypatch):
         with pytest.raises(OSError):  # HTTP 500, or the connection is gone
             words(url, model, 20)
         assert server.wait(40) == 1 and "The engine ended by an error" in log.read_text()
+        assert "timed out waiting for a reply from rank 0" in log.read_text()
 
 
 def test_a_stop_lets_the_cards_finish(tmp_path):
