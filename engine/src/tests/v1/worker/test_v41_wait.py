@@ -47,3 +47,22 @@ def test_engram_device_wait_outlives_the_step() -> None:
     assert f"arith.constant {ns} : i64" in program.asm["ttir"]
     assert "ld.acquire.sys.global.u64" in program.asm["ptx"]
     assert "trap;" in program.asm["ptx"]
+
+
+def test_host_expert_waits_outlive_the_step() -> None:
+    from inspect import signature
+
+    from vllm.model_executor.layers.fused_moe.experts.v41ram import mover, round
+    from vllm.model_executor.layers.fused_moe.experts.v41ram.card_side import CardSide
+    from vllm.model_executor.layers.fused_moe.experts.v41ram.turn_side import TurnSide
+
+    for side in (CardSide, TurnSide):
+        assert signature(side).parameters["patience"].default > envs.VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS
+    assert round.WAIT_SECONDS > envs.VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS
+    assert mover.PATIENCE > envs.VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS
+
+
+def test_settle_wait_outlives_the_step() -> None:
+    from vllm.model_executor.kernels.v41late6_bind import WAIT_NS
+
+    assert WAIT_NS > envs.VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS * 1_000_000_000
