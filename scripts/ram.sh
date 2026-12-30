@@ -58,6 +58,11 @@ begin() {  # [CARDS]
   elif [ -n "$hurry" ]; then
     die "config/engine.env: VLLM_V41_RAM_HURRY is about the keeper's copies; it needs VLLM_V41_RAM_KEEPER=1"
   fi
+  # The processor must use the same step limit as the workers (engine_env.sh).
+  unset VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS
+  local timeout
+  timeout=$(sed -n 's/^VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=//p' "$ROOT/config/engine.env")
+  if [ -n "$timeout" ]; then export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=$timeout; fi
   follow ready --box-node "$BOX_NODE" --lane "$LANE" "${keeper[@]}"
 }
 

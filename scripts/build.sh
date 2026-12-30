@@ -12,7 +12,7 @@ digest() { (cd "$ROOT" && find "$@" -type f ! -name '*.pyc' ! -name '*.md' ! -pa
 made() { [ "$(cat "$1" 2> /dev/null)" = "$2" ]; }
 no_server() { if pid=$(server); then die "there is something to build, and the server (process $pid) runs from what would be replaced; end it first: scripts/stop.sh"; fi; }
 packages=$(digest config/requirements.txt) engine=$(digest config/requirements.txt engine/src) kernels=$(digest config/requirements.txt engine/src kernels)
-program=$ROOT/engine/src/csrc/v41ram sources=$(digest engine/src/csrc/v41ram tools/check_processor.cpp)
+program=$ROOT/engine/src/csrc/v41ram sources=$(digest engine/src/csrc/v41ram engine/src/csrc/v41_wait.h tools/check_processor.cpp)
 if ! made "$VENV/.packages" "$packages" || ! made "$BUILD_DIR/wheel/source" "$engine" || ! made "$VENV/.engine" "$engine" || ! made "$BUILD_DIR/kernels/source" "$kernels" || ! made "$BUILD_DIR/bin/source" "$sources"; then
   free=$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)
   [ "$free" -ge $((JOBS * 4 + 4)) ] || die "$JOBS compilers at once need $((JOBS * 4 + 4)) GiB of free memory, there are $free; lower JOBS in config/settings.env"
