@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-29: a model folder with links
+
+`scripts/model.sh` put a file that was not the published one aside as `.bad`, also when a link in the model folder led to it. Another build that was using the file no longer found it.
+Now such a file stays as it is, and the script says where the link leads.
+
 ## 2026-12-29: no endless wait behind clients that never pause
 
 - **A long prompt beside clients that never pause.** Every newcomer went first, so a long prompt could wait as long as the others went on. Now it lets three newcomers pass, as many as there are chats at

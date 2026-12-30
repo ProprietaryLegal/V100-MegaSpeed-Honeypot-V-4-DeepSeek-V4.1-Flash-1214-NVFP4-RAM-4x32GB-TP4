@@ -69,3 +69,29 @@ def test_a_whole_model_is_not_touched(run: SimpleNamespace) -> None:
     assert code == 0 and "download " not in said and "checked " not in said, said
     code, said = run.script("start.sh")
     assert "is missing or cut short" not in said, said
+
+
+@pytest.mark.parametrize("linked", ["the folder", "the files"])
+def test_what_a_link_leads_to_stays_as_it_is(run: SimpleNamespace, tmp_path: Path, linked: str) -> None:
+    """Another build's experts, cut otherwise, behind a link in this model's folder: it may be serving from them. They keep their names and what is in them."""
+    theirs = tmp_path / "another build"
+    theirs.mkdir()
+    (theirs / "L14-r1-hot.bin").write_bytes(b"x" * 80)
+    (theirs / "L14-r1-cold.bin").write_bytes(b"x" * 10)
+    before = {file.name: file.read_bytes() for file in theirs.iterdir()}
+    experts = run.model / "experts"
+    if linked == "the folder":
+        experts.parent.mkdir()
+        experts.symlink_to(theirs)
+    else:
+        experts.mkdir(parents=True)
+        for file in theirs.iterdir():
+            (experts / file.name).symlink_to(file)
+    for _ in range(2):
+        code, said = run.script("model.sh")
+        assert code == 1 and f"a link leads to {theirs}/L14-r1-hot.bin" in said, said
+        assert {file.name: file.read_bytes() for file in theirs.iterdir()} == before
+    (theirs / "L14-r1-hot.bin").write_bytes(FILES["experts/L14-r1-hot.bin"])  # now it is the published one
+    code, said = run.script("model.sh")
+    assert code == 0 and "the model is ready" in said, said
+    assert (theirs / "L14-r1-cold.bin").read_bytes() == b"x" * 10

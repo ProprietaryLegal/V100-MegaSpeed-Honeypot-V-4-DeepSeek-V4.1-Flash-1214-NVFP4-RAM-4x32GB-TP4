@@ -7,7 +7,7 @@ if ! [ -f "$MODEL_DIR/complete" ] || [ -n "$(lacking)" ]; then
   ! compgen -G "$CHECKPOINT_DIR/*.safetensors.ok" > /dev/null || say "note: there are files of the original checkpoint in $CHECKPOINT_DIR; scripts/install.sh --convert makes the model from them instead"
   fetch_list "$ROOT/config/model.txt" "$MODEL_DIR" "the model"
   # The format has a second file of experts for each layer and card, those of a build that sorts them. Here it is empty.
-  for layer in $(seq -w 0 39); do for card in 0 1 2 3; do : > "$MODEL_DIR/experts/L$layer-r$card-cold.bin"; done; done
+  for layer in $(seq -w 0 39); do for card in 0 1 2 3; do cold=$MODEL_DIR/experts/L$layer-r$card-cold.bin; [ -e "$cold" ] || : > "$cold"; done; done
   touch "$MODEL_DIR/complete"
 fi
 say "the model is ready: $MODEL_DIR. Next: scripts/start.sh"
