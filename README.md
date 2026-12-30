@@ -17,8 +17,8 @@ question in a chat of that length gets its first word after a third of a second:
 
 ## Run it
 
-Before the December 30, 2026 fix, slow Engram reads could trip a 60-second timer and stop 1Cat-vLLM with Xid 43.
-Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh` to update. *(tested on a throttled NVMe drive, no fresh install or repeat on a hard drive)*
+**December 30, 2026 update.** A long prompt could stop the server with Xid 43 when the drive was slow to read the n-gram tables.
+Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh`.
 
 ```sh
 sudo apt-get update && sudo apt-get install -y git      # Ubuntu 24.04
@@ -164,7 +164,7 @@ One page with the numbers behind each choice: [docs/design.md](docs/design.md). 
 - The first start reads 289 GB of experts into memory. They stay there when the server stops, so the next start is quick; `scripts/stop.sh --all` frees the memory.
 - A bare "Hi" or "Hello" without a system prompt is now and then answered in Chinese (5 of 300 with random seeds). That is the model, not the installation.
 - The answers of two runs are not the same word for word: which expert the processor computes and which the cards depends on what was on the cards, and the two round differently.
-- If one card stands still, the server ends with an error: after five minutes at the latest, in the middle of a round or of a prompt after ten to thirty seconds. No wrong word goes out.
+- If a worker dies or a step takes longer than the server allows (five minutes by default), the server stops with an error and sends no answer from that step.
 - A long prompt lets three newcomers go first; after that one piece of it, up to 16,368 tokens, is read before each further newcomer. So clients that never pause slow it down, but it is read to its end: seen on the cards with 70,000 words beside two such clients.
 - The speed of writing above 256K tokens, and hours of use by several people, were not measured.
 
