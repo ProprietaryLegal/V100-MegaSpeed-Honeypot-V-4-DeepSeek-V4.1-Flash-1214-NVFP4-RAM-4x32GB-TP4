@@ -5,6 +5,12 @@ Most of them put a kernel of ours in the place of several launches of the plain 
 Where a line ends with a word on the answer: "the same" is the same to the last bit; "last bits" are sums rounded in another order; "guesses only" changes what the
 drafter offers or how many of its guesses are kept, never the probabilities the text is drawn from; anything else is said.
 
+## One step may read n-gram tables at about 6 MB/s for 900 s. A worker's death is detected immediately
+
+| Switch | Value | What it does |
+|---|---|---|
+| `VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS` | `900` | Timeout in seconds for execute_model RPC calls in multiprocessing executor (only applies when TP > 1). |
+
 ## The experts in RAM and the places for them on the cards
 
 | Switch | Value | What it does |
