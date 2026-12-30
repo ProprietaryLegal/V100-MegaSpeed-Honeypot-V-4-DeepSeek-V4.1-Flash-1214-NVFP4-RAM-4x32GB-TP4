@@ -8,7 +8,7 @@ Open an issue here. Include the output of `scripts/check.sh`, the commit you clo
 `build/logs/`) around the failure, and your GPU, clock and power settings.
 Please remove addresses, host names and anything from your prompts that you would not post publicly.
 
-Problems in the underlying engine belong upstream: [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM).
+Problems in the underlying engine belong upstream: [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1CatRT).
 
 ## Reporting a measurement
 
