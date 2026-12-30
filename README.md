@@ -17,6 +17,9 @@ question in a chat of that length gets its first word after a third of a second:
 
 ## Run it
 
+Before the December 30, 2026 fix, slow Engram reads could trip a 60-second timer and stop 1Cat-vLLM with Xid 43.
+Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh` to update. *(tested on a throttled NVMe drive, no fresh install or repeat on a hard drive)*
+
 ```sh
 sudo apt-get update && sudo apt-get install -y git      # Ubuntu 24.04
 git clone https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4 honeypot-v-4

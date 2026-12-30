@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-30 · Slow Engram reads on 1Cat-vLLM
+
+A slow Engram read could stop the cards with Xid 43 after 60 seconds, so the cards now wait beyond the server’s step limit.
+Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh` to update. *(tested on a throttled NVMe drive, no fresh install or repeat on a hard drive)*
+
 ## 2026-12-29: a model folder with links
 
 `scripts/model.sh` put a file that was not the published one aside as `.bad`, also when a link in the model folder led to it. Another build that was using the file no longer found it.

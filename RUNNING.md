@@ -1,5 +1,8 @@
 # Running it
 
+Before the December 30, 2026 fix, slow Engram reads could trip a 60-second timer and stop 1Cat-vLLM with Xid 43.
+Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh` to update. *(tested on a throttled NVMe drive, no fresh install or repeat on a hard drive)*
+
 Everything the server needs is in this repository or is fetched by its scripts from a public address, with a fixed version and a checksum. Work in
 a folder of the clone; nothing is installed outside it except the Ubuntu packages of step 1. While it runs, 260 GiB of experts lie in `/dev/shm`.
 
@@ -49,7 +52,7 @@ Each script stops with one plain line if something it needs is missing. `scripts
   It is a limit, not a reservation: memory is used only when something lies there. In a Docker container: `--shm-size=280g --cap-add SYS_NICE`; without the second the program may not choose in which half of the memory an expert lies, and says so.
 - **Processor**: AVX2, FMA and F16C (Intel from 2013, AMD from 2017), eight cores or more, hyper-threads not counted: four drive the cards, the others compute experts. More on that: [docs/other-machines.md](docs/other-machines.md).
 - **Drive**: 30 GB for the build, 421 GB for the converted model. With `--convert` 429 GB more for the checkpoint, which can be deleted after the conversion. The converted model has to lie on an SSD, best an NVMe: the first start
-  reads 289 GB of it, and a prompt reads the Engram tables a row at a time. From a hard drive our server answered short questions and ended at the first long prompt.
+  reads 289 GB of it, and a prompt reads the Engram tables a row at a time. Before this fix, our server on a hard drive answered short questions and ended at the first long prompt.
   `scripts/check.sh` asks Linux what the drive is. In a virtual machine and behind some RAID controllers an SSD can pass for a hard drive: `MODEL_ON_SSD=1 scripts/install.sh` goes on.
 
 ## Settings
