@@ -6,6 +6,7 @@
 // reach, or a warp operation that lanes reach at different lines, ends the run with a message. __shared__ is one per
 // worker. Atomics and the mail between cards are the host's.
 #pragma once
+#include "../../v41_wait.h"
 #include <ucontext.h>
 
 #include <atomic>
