@@ -7,13 +7,17 @@
 - **Structured output.** Such an answer is still written with no other chat beside it, but now it takes its turn. Before, it went ahead of all who had come earlier, and an ordinary chat waited for as long as such
   requests kept coming.
 
-The speeds stand: up to three chats that start together are read in the same order as before (300 random courses, 18,705 steps, not one different). Tested with the real scheduler and stand-ins for the cards, not on
-the cards. To pick up the change: `git pull`, `scripts/stop.sh`, then `scripts/install.sh`. The model files are the same.
+The speeds stand: up to three chats that start together are read in the same order as before (300 random courses, 18,705 steps, not one different). Run on four cards as well: beside two
+clients that never paused, a prompt of 70,000 words, an ordinary chat and a request for JSON were each answered while the two went on.
+
+To pick up the change: `git pull`, `scripts/stop.sh`, then `scripts/install.sh`. The model files are the same.
 
 ## 2026-12-29: a card that stands still
 
-When one card stood still for more than two minutes and then went on, a few wrong words could go out before the server stopped. Now the other cards wait for it as long as the server
-runs, and no wrong word goes out: after five minutes without an answer the server ends with an error, as before. Tested with the real server and stand-ins for the cards, not on the cards.
+When one card stood still for more than two minutes and then went on, a few wrong words could go out before the server stopped. Now no card goes on without the numbers it waits for,
+and no wrong word goes out. The server goes on when the card does, or it ends with an error, as before: after five minutes at the latest, in the middle of a round or of a prompt after ten to thirty seconds,
+for there the others also wait for the processor, and that waits for all four. Run on four cards as well: one worker stood still for 150 seconds in the middle of an answer, and the answer went on with the
+right words.
 
 To pick up the change: `git pull`, `scripts/stop.sh`, then `scripts/install.sh`. The model files are the same.
 
