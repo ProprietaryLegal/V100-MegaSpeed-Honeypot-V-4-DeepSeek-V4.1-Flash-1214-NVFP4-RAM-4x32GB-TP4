@@ -4225,7 +4225,12 @@ class DeepseekV41Model(nn.Module, EagleModelMixin):
         if self.stage.is_first:
             assert self.hash_state is not None
             device = self.hash_state.history.device
-            image_token_id = getattr(self.config, "image_token_id", None) if envs.VLLM_V41_VISION else None
+            hf_config = self.vllm_config.model_config.hf_config
+            image_token_id = (
+                getattr(hf_config, "image_token_id", None)
+                if envs.VLLM_V41_VISION
+                else None
+            )
 
             def _is_mm_pos(pos: int) -> bool:
                 if mm_features:
@@ -4583,7 +4588,12 @@ class DeepseekV41ForCausalLM(nn.Module, SupportsEagle3, SupportsPP, SupportsMult
         for i in layer_indices:
             self.model.layers[i].ffn.gate.bias_vl = bias_vl_map[i]
         if self.model.stage.is_first:
-            vcfg = V41VisionConfig.from_hf_config(self.config)
+            hf_config = self.model.vllm_config.model_config.hf_config
+            vcfg = V41VisionConfig.from_hf_config(hf_config)
+            if vcfg is None:
+                raise RuntimeError(
+                    "VLLM_V41_VISION is set but model_config.hf_config has no vision_config"
+                )
             self.vision_tower = DeepseekV41VisionTower(
                 vcfg,
                 path,

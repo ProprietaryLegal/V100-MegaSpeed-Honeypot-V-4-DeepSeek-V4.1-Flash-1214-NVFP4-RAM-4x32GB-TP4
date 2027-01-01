@@ -536,6 +536,8 @@ class DeepseekV41VisionTower:
         rank: int = 0,
         tp_size: int = 1,
     ):
+        if cfg is None:
+            raise ValueError("VLLM_V41_VISION: V41VisionConfig is required")
         self.cfg = cfg
         self.weight_path = Path(weight_path)
         self.rank = rank
@@ -663,14 +665,18 @@ class DeepseekV41VisionTower:
     def encode_batch(
         self,
         pixel_values: torch.Tensor | Sequence[torch.Tensor],
-        image_grid_hw: torch.Tensor,
+        image_grid_hw: torch.Tensor | Sequence[torch.Tensor],
         *,
         broadcast_device: torch.device | None = None,
     ) -> list[torch.Tensor]:
         """Encode a batch of images on rank 0 CPU and broadcast FP16 spans to all TP ranks."""
         cfg = self.cfg
         r = cfg.downsample_ratio
-        grids = image_grid_hw.to(device="cpu", dtype=torch.int64).reshape(-1, 2).tolist()
+        if isinstance(image_grid_hw, torch.Tensor):
+            grid_tensor = image_grid_hw
+        else:
+            grid_tensor = torch.stack([torch.as_tensor(g) for g in image_grid_hw], dim=0)
+        grids = grid_tensor.to(device="cpu", dtype=torch.int64).reshape(-1, 2).tolist()
         if not grids:
             return []
 
@@ -682,16 +688,10 @@ class DeepseekV41VisionTower:
         total_span_tokens = sum(span_counts)
 
         if isinstance(pixel_values, torch.Tensor):
-            if pixel_values.ndim == 3:
-                # [total_patches, 3, p*p] or [batch, ...]
-                flat = pixel_values.reshape(-1, cfg.patch_values)
-            elif pixel_values.ndim == 4:
-                flat = pixel_values.reshape(-1, cfg.patch_values)
-            else:
-                flat = pixel_values
-            per_image_patches = list(flat.split(patch_counts, dim=0))
+            flat = pixel_values.reshape(-1, cfg.patch_values)
         else:
-            per_image_patches = [t.reshape(-1, cfg.patch_values) for t in pixel_values]
+            flat = torch.cat([t.reshape(-1, cfg.patch_values) for t in pixel_values], dim=0)
+        per_image_patches = list(flat.split(patch_counts, dim=0))
 
         if len(per_image_patches) != len(grids):
             raise ValueError(

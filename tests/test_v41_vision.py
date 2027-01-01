@@ -332,3 +332,126 @@ def test_vl_routing_pytorch_fallback_and_non_bos_guard() -> None:
     # Non-BOS text rows MUST NOT select closed expert 3
     for row in [1, 4, 6, 7]:
         assert 3 not in chosen.experts[row].tolist()
+
+
+def test_outer_hf_config_split_and_multibatch_encode(tmp_path: Path, monkeypatch) -> None:
+    """Regression: _load_vision_sidecar reads outer hf_config (not hf_text_config), and multi-image batching handles tensor or list inputs."""
+    from vllm.models.deepseek_v41 import model as v41_model
+    from vllm.models.deepseek_v41.vision import (
+        DeepseekV41VisionTower,
+        V41VisionConfig,
+        preprocess_pil_image,
+    )
+    from vllm.transformers_utils.configs.deepseek_v41 import DeepseekV41Config
+
+    outer_cfg = DeepseekV41Config(
+        text_config={
+            "model_type": "deepseek_v41_text",
+            "hidden_size": 48,
+            "n_routed_experts": 16,
+        },
+        vision_config={
+            "model_type": "deepseek_v41_vision",
+            "num_hidden_layers": 2,
+            "hidden_size": 32,
+            "num_attention_heads": 4,
+            "intermediate_size": 64,
+            "patch_size": 14,
+            "rope_theta": 10000.0,
+            "downsample_ratio": 3,
+            "max_image_tokens": 128,
+            "min_pixels": 14 * 14 * 9,
+            "max_wh_ratio": None,
+        },
+        image_token_id=129264,
+    )
+    # Text config alone has no vision_config; outer config resolves it.
+    assert V41VisionConfig.from_hf_config(outer_cfg.text_config) is None
+    vcfg = V41VisionConfig.from_hf_config(outer_cfg)
+    assert vcfg is not None
+    assert vcfg.num_hidden_layers == 2 and vcfg.out_dim == 48 and vcfg.image_token_id == 129264
+
+    # Build a mini sidecar matching vcfg and exercise DeepseekV41ForCausalLM._load_vision_sidecar.
+    torch.manual_seed(11)
+    tensors: dict[str, tuple[str, list[int], bytes]] = {}
+    meta: dict[str, str] = {"format": "v41-vision-test"}
+
+    def add_bf16(name: str, shape: tuple[int, ...]) -> None:
+        raw = _bf16_bytes((torch.randn(shape) * 0.05).to(torch.bfloat16))
+        tensors[name] = ("BF16", list(shape), raw)
+        meta[f"sha256.{name}"] = hashlib.sha256(raw).hexdigest()
+
+    def add_f32(name: str, shape: tuple[int, ...]) -> None:
+        raw = _f32_bytes(torch.randn(shape, dtype=torch.float32) * 0.2)
+        tensors[name] = ("F32", list(shape), raw)
+        meta[f"sha256.{name}"] = hashlib.sha256(raw).hexdigest()
+
+    add_bf16("vision.patch_embed.proj.weight", (vcfg.hidden_size, vcfg.patch_values))
+    add_bf16("vision.patch_embed.proj.bias", (vcfg.hidden_size,))
+    add_bf16("vision.norm.weight", (vcfg.hidden_size,))
+    for b in range(vcfg.num_hidden_layers):
+        p = f"vision.blocks.{b}"
+        add_bf16(f"{p}.norm1.weight", (vcfg.hidden_size,))
+        add_bf16(f"{p}.attn.wqkv.weight", (3 * vcfg.hidden_size, vcfg.hidden_size))
+        add_bf16(f"{p}.attn.wqkv.bias", (3 * vcfg.hidden_size,))
+        add_bf16(f"{p}.attn.wo.weight", (vcfg.hidden_size, vcfg.hidden_size))
+        add_bf16(f"{p}.attn.wo.bias", (vcfg.hidden_size,))
+        add_bf16(f"{p}.norm2.weight", (vcfg.hidden_size,))
+        add_bf16(f"{p}.mlp.w1.weight", (2 * vcfg.intermediate_size, vcfg.hidden_size))
+        add_bf16(f"{p}.mlp.w2.weight", (vcfg.hidden_size, vcfg.intermediate_size))
+    add_bf16("aligner.w1.weight", (vcfg.out_dim, vcfg.align_in))
+    add_bf16("aligner.w1.bias", (vcfg.out_dim,))
+    add_bf16("aligner.w2.weight", (vcfg.out_dim, vcfg.out_dim))
+    add_bf16("aligner.w2.bias", (vcfg.out_dim,))
+    add_bf16("image_start", (vcfg.out_dim,))
+    add_bf16("image_newline", (vcfg.out_dim,))
+    add_bf16("image_end", (vcfg.out_dim,))
+    add_f32("layers.0.ffn.gate.bias_vl", (16,))
+
+    sidecar = tmp_path / "outer-split-vision.safetensors"
+    _write_safetensors(sidecar, tensors, meta)
+
+    monkeypatch.setenv("VLLM_V41_VISION", str(sidecar))
+    monkeypatch.setattr(v41_model, "get_pp_group", lambda: SimpleNamespace(world_size=1))
+    monkeypatch.setattr(v41_model, "get_tensor_model_parallel_rank", lambda: 0)
+    monkeypatch.setattr(v41_model, "get_tensor_model_parallel_world_size", lambda: 1)
+
+    gate0 = SimpleNamespace(bias=torch.zeros(16, dtype=torch.float32), bias_vl=None)
+    fake_self = SimpleNamespace(
+        config=outer_cfg.text_config,  # mirrors DeepseekV41ForCausalLM.__init__
+        model=SimpleNamespace(
+            vllm_config=SimpleNamespace(model_config=SimpleNamespace(hf_config=outer_cfg)),
+            replica_start=0,
+            start_layer=0,
+            end_layer=1,
+            stage=SimpleNamespace(is_first=True),
+            layers=[SimpleNamespace(ffn=SimpleNamespace(gate=gate0))],
+        ),
+        vision_tower=None,
+    )
+    v41_model.DeepseekV41ForCausalLM._load_vision_sidecar(fake_self)
+    assert isinstance(fake_self.vision_tower, DeepseekV41VisionTower)
+    assert gate0.bias_vl is not None and gate0.bias_vl.shape == (16,)
+
+    # Missing vision_config must fail closed with RuntimeError.
+    no_vis_cfg = DeepseekV41Config(text_config={"model_type": "deepseek_v41_text", "hidden_size": 48, "n_routed_experts": 16})
+    fake_self.model.vllm_config.model_config.hf_config = no_vis_cfg
+    with pytest.raises(RuntimeError, match="no vision_config"):
+        v41_model.DeepseekV41ForCausalLM._load_vision_sidecar(fake_self)
+
+    # Multi-image batching: both concatenated tensor and sequence-of-tensors match identically.
+    rng = np.random.default_rng(17)
+    im1 = Image.fromarray(rng.integers(0, 256, (84, 112, 3), dtype=np.uint8))
+    im2 = Image.fromarray(rng.integers(0, 256, (126, 70, 3), dtype=np.uint8))
+    p1, h1, w1, _, _ = preprocess_pil_image(im1, vcfg)
+    p2, h2, w2, _, _ = preprocess_pil_image(im2, vcfg)
+    out_cat = fake_self.vision_tower.encode_batch(
+        torch.cat([p1, p2], dim=0),
+        torch.tensor([[h1, w1], [h2, w2]], dtype=torch.int64),
+    )
+    out_seq = fake_self.vision_tower.encode_batch(
+        [p1, p2],
+        [torch.tensor([h1, w1], dtype=torch.int64), torch.tensor([h2, w2], dtype=torch.int64)],
+    )
+    assert len(out_cat) == 2 and len(out_seq) == 2
+    assert torch.equal(out_cat[0], out_seq[0]) and torch.equal(out_cat[1], out_seq[1])
