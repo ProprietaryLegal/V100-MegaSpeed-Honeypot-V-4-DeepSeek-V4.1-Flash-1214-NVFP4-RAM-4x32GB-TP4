@@ -1,6 +1,10 @@
 # Changes
 
-## 2026-12-30 · Slow Engram reads on 1Cat-vLLM
+## 2027-01-01 · A shorter front page
+
+The front page says what the build is, how to run it and how fast it is. Everything else of it, in the same words, is in [docs/details.md](docs/details.md). `tools/speed_tables.py` writes its tables there. The server, its kernels and the scripts are the ones of December 30.
+
+## 2026-12-30 · Slow Engram reads
 
 A slow Engram read could stop the cards with Xid 43 after 60 seconds, so the cards now wait beyond the server’s step limit.
 Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh` to update. *(tested the upgrade and slow reads on NVMe, no repeat on a hard drive)*

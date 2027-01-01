@@ -39,6 +39,8 @@ HERE = {
     "VLLM_V41_RAM_READ_AHEAD": "Writing: while a kernel runs, spare blocks of it read the first MiB of the matrix that the next kernel needs into the card's cache: NAME=MiB@microseconds behind the start.",
     "VLLM_V41_RAM_ROUND_READY": "Writing: everything the processor has to prepare for the next round but its launch is done while the card still chooses this round's words.",
     "VLLM_V41_CARD_LIMIT_MIB": "What one worker may hold on its card, in MiB.",
+    "VLLM_V41_DETOK_TAIL": "Prime the fast detokenizer's DecodeStream with a short prompt tail instead of the whole prompt (vllm#67153 and Jozkah's #1824, [CREDITS.md](../CREDITS.md)).",
+    "VLLM_V41_MULTI_SEQ_PREFILL_CHUNK": "DS-V4.1 VLLM_V41_MULTI_SEQ=1, prefill beside decoders: while another running request is decoding, a prefill step schedules at most this many tokens. 0 (default) = the full max_num_batched_tokens: on SM70 each prefill step pays a large fixed cost (yangzhuxinyzx's #1295, [CREDITS.md](../CREDITS.md)), so small chunks lower prefill speed.",
     "VLLM_V41_DRAFT_GEMV2": "The drafter's block-scaled FP8 multiply, unrolled; the same bits.",
     "VLLM_V41_DRAFT_MP_SHARD": "The drafter's first projection is split over the four cards.",
     "VLLM_V41_INDEX_FUSE": "Prompts: the scores of the sparse index in one kernel; the value names the order of its sum.",

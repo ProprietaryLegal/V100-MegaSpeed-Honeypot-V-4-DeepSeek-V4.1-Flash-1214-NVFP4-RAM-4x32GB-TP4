@@ -1,6 +1,6 @@
 # Running it
 
-Before the December 30, 2026 fix, slow Engram reads could trip a 60-second timer and stop 1Cat-vLLM with Xid 43.
+Before the December 30, 2026 fix, slow Engram reads could trip a 60-second timer and stop the server with Xid 43.
 Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh` to update. *(tested the upgrade and slow reads on NVMe, no repeat on a hard drive)*
 
 “Timed out waiting for a reply” means a step exceeded the server’s limit (900 seconds, `config/engine.env`). Move the model to an NVMe drive or increase `VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS` there.
@@ -73,7 +73,7 @@ What the server learns stays yours: which experts your chats use is kept in `STA
 ## The cards
 
 `scripts/cards.py` finds the board by its NVLink connections and prints the four cards in bus order; `CARDS=` in the settings overrides it. The order only says which card holds which
-quarter of the model. Power and clocks are yours to set; what ours were set to stands above the tables in the README. `CARD_LIMIT_MIB` is what one card may hold. Everything the model and the chats leave under it holds experts, so more is faster.
+quarter of the model. Power and clocks are yours to set; what ours were set to stands above [the tables](docs/details.md#speed). `CARD_LIMIT_MIB` is what one card may hold. Everything the model and the chats leave under it holds experts, so more is faster.
 
 ## The conversion
 

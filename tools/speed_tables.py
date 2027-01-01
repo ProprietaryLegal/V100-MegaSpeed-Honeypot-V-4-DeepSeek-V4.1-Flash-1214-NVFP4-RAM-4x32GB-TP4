@@ -2,7 +2,7 @@
 """speed_tables.py BENCH.jsonl [MORE.jsonl ...] [--sampled WARM.jsonl ...] [--quality QUALITY.json] [--provisional] [--svg-dir DIR] [--no-repo]
 
 Write the figures of this repository from what tools/bench.py measured (standard library only; nothing is typed here):
-  README.md                            the block between <!-- speed:begin --> and <!-- speed:end -->
+  docs/details.md                      the block between <!-- speed:begin --> and <!-- speed:end -->
   docs/speed.md                        every table, and how to repeat them
   docs/img/speed-{light,dark}.svg
 Several files are one bench in parts; a cell that two of them have counts from the later file, a kind's prompts all count.
@@ -363,7 +363,7 @@ def main() -> None:
     p.add_argument("--quality", type=Path)
     p.add_argument("--provisional", action="store_true", help="stamp tables and pictures PROVISIONAL")
     p.add_argument("--svg-dir", type=Path, help="write the pictures there too")
-    p.add_argument("--no-repo", action="store_true", help="print the README's block and write nothing here")
+    p.add_argument("--no-repo", action="store_true", help="print the block of docs/details.md and write nothing here")
     a = p.parse_args()
     b, warm = Bench(a.bench), Bench(a.sampled) if a.sampled else None
     head = "**PROVISIONAL.** " if a.provisional else ""
@@ -371,15 +371,15 @@ def main() -> None:
     if a.no_repo:
         print(head + readme(b, warm))
     else:
-        replace(ROOT / "README.md", "speed", head + readme(b, warm))
+        replace(ROOT / "docs/details.md", "speed", head + readme(b, warm))
         (ROOT / "docs/speed.md").write_text(page(b, warm).replace("\n\nConditions: ", f"\n\n{head}Conditions: ", 1))
         (ROOT / "docs/img").mkdir(parents=True, exist_ok=True)
         for name, svg in made.items():
             (ROOT / "docs/img" / name).write_text(svg)
         if a.quality:
             q = json.loads(a.quality.read_text())
-            replace(ROOT / "README.md", "quality", q["text"] + "\n\n" + table(["Text", "KL", "Same first choice"], [[r[0], f"{r[1]:.4f}", f"{r[2]:.1f} %"] for r in q["rows"]]))
-        print(f"README.md, docs/speed.md and {len(made)} pictures from {len(b.cells) + len(b.turns)} cells")
+            replace(ROOT / "docs/details.md", "quality", q["text"] + "\n\n" + table(["Text", "KL", "Same first choice"], [[r[0], f"{r[1]:.4f}", f"{r[2]:.1f} %"] for r in q["rows"]]))
+        print(f"docs/details.md, docs/speed.md and {len(made)} pictures from {len(b.cells) + len(b.turns)} cells")
     if a.svg_dir:
         a.svg_dir.mkdir(parents=True, exist_ok=True)
         for name, svg in made.items():

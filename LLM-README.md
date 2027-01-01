@@ -1,5 +1,7 @@
 # Port a kernel on the V100 Megaspeed Honeypot V-4 for DeepSeek (four cards)
 
+In the credits below, "the server" is the open server this build's copy began from, and a bare number such as #1588 is a pull request or an issue of it. [CREDITS.md](CREDITS.md) names it and links each one.
+
 ## Library index
 
 Find the name in an error or trace.
@@ -536,7 +538,7 @@ Retune the eight-row tile without changing the lane tree or the short final tile
 Reject the supplied `-DBREAK=3` missing shuffle and `-DBREAK=1` single rounding.
 
 **Credit** PLI Labs, Apache-2.0.
-The fold follows the register kernel adapted from yangzhuxinyzx, 1CatAI/1Cat-vLLM #1588, Apache-2.0.
+The fold follows the register kernel adapted from yangzhuxinyzx, #1588, Apache-2.0.
 
 ### v41pf23_index
 
@@ -576,7 +578,7 @@ The proposed test calls the short path with 260 rows, 8194 keys and a 224-row ti
 Reject the supplied `-DBREAK=2` which ignores a rank change inside a row of the last tile.
 
 **Credit** PLI Labs, Apache-2.0.
-The reduction follows vLLM and 1CatAI’s Apache-2.0 engine.
+The reduction follows the Apache-2.0 code of vLLM and the server.
 
 ### v41decode_ops
 
@@ -838,7 +840,7 @@ Benchmark the manifest’s `-DV41_EVICT` cache hint separately.
 Compare six-row attention and transitions bitwise with staged operations.
 Reject a build that admits a padded vocabulary ID or reorders rank sums.
 
-**Credit** PLI Labs, vLLM and 1CatAI, Apache-2.0.
+**Credit** PLI Labs, vLLM and the server's authors, Apache-2.0.
 DeepSeek’s DSpark design is MIT.
 Peuqui proposed the block FP8 approach in #2063.
 The experts adapt Dennis Vertzyas’s MIT v100-skinny through Peuqui’s grouped QPN backend.
@@ -872,7 +874,7 @@ Use `BOARD=0` and `WIRES=0` to test this file.
 A proposed test at 4091 and 4092 rows must reject the supplied `-DBREAK=1` rank swap and `-DBREAK=2` missing tile.
 
 **Credit** PLI Labs, Apache-2.0.
-Flag order follows the Apache-2.0 vLLM, 1CatAI and SGLang push code.
+Flag order follows the Apache-2.0 push code of vLLM, the server and SGLang.
 The measured sum order comes from NVIDIA NCCL 2.27.5, BSD-3-Clause.
 
 ### v41_push_hc6_sm70
@@ -905,7 +907,7 @@ Reject rounding between ranks or pairing adjacent warps.
 
 **Credit** PLI Labs, Apache-2.0.
 The push and mix idea comes from potatoesndbacon’s MIT maya-volta-deepseek.
-The protocol follows vLLM and 1CatAI’s Apache-2.0 push code.
+The protocol follows the Apache-2.0 push code of vLLM and the server.
 
 ### v41tiles
 
@@ -941,7 +943,7 @@ Reject a down projection in sorted slot order or a dropped partial panel.
 
 **Credit** Dennis Vertzyas’s v100-skinny kernels and prepack, MIT.
 Preserve the folder notice.
-Peuqui’s 1CatAI/1Cat-vLLM #742 backend, vLLM and PLI Labs, Apache-2.0.
+Peuqui’s #742 backend, vLLM and PLI Labs, Apache-2.0.
 
 ### v41pf20
 
@@ -1003,7 +1005,7 @@ Inspect register spills with 256 threads per row before changing the tile.
 **Proof** The proposed test disables both replacement projections and compares output, residual, pre, post and mix bits with Triton at 30, 1816 and 4092 rows.
 Reject a reordered collapse or rounding before normalization.
 
-**Credit** Adapted from yangzhuxinyzx’s 1CatAI/1Cat-vLLM #1588.
+**Credit** Adapted from yangzhuxinyzx’s #1588.
 vLLM contributors and PLI Labs, Apache-2.0.
 
 ### v41lk23_engram and v41bt23_engram
@@ -1038,7 +1040,7 @@ A refused mapping leaves file reads in use.
 **Proof** Shipped `engine/src/tests/models/gguf/test_v41_engram_reader.py` compares returned bytes with file rows, checks idle chunk CPU below 6% of one core and builds faults including using table zero twice, losing the final batch and ignoring a missing page.
 
 **Credit** PLI Labs and vLLM contributors, Apache-2.0.
-The reader adapts squibloads’ 1CatAI proposal #1342.
+The reader adapts squibloads’ proposal #1342.
 DeepSeek’s Engram design is MIT.
 
 ### v41k
@@ -1073,7 +1075,7 @@ Use full reduction where peer access is incomplete.
 Replay successive lengths on four ranks.
 Reject swapped ranks or a stale final live column.
 
-**Credit** PLI Labs, vLLM and yangzhuxinyzx’s 1CatAI/1Cat-vLLM #1277, Apache-2.0.
+**Credit** PLI Labs, vLLM and yangzhuxinyzx’s #1277, Apache-2.0.
 OpenMMLab and Shanghai AI Laboratory’s TurboMind is Apache-2.0.
 The ggml authors’ llama.cpp integer formulas and codebooks are MIT.
 
@@ -1109,7 +1111,7 @@ Preserve the row stride even when the bank is wider than the key store.
 The proposed test compares both scorers with `v41k` for both head counts and live widths 0, 63, 64 and 65.
 Check untouched tail bits and reject a full final tile write.
 
-**Credit** PLI Labs and vLLM contributors, Apache-2.0, on yangzhuxinyzx’s 1CatAI/1Cat-vLLM #1277 path.
+**Credit** PLI Labs and vLLM contributors, Apache-2.0, on yangzhuxinyzx’s #1277 path.
 
 ### v41idx3
 
@@ -1143,7 +1145,7 @@ Keep the sequential path wherever the bound cannot prove equality.
 **Proof** The proposed test compares shipped variant 0 and forced sequential variant 2 with `v41idx` on captured rows that trigger recomputation.
 Include a rounding-sensitive head that makes unguarded variant 1 disagree and check all tail bits.
 
-**Credit** PLI Labs and vLLM contributors, Apache-2.0, on yangzhuxinyzx’s 1CatAI/1Cat-vLLM #1277 path.
+**Credit** PLI Labs and vLLM contributors, Apache-2.0, on yangzhuxinyzx’s #1277 path.
 
 ### v41pidx
 
@@ -1177,7 +1179,7 @@ Keep fusion off if none matches.
 Check live bits and positive zero padding.
 Reject a tree reduction on a tile where `ilp4` and `tree` differ.
 
-**Credit** PLI Labs and the vLLM contributors, Apache-2.0, on yangzhuxinyzx’s 1CatAI/1Cat-vLLM #1277 path.
+**Credit** PLI Labs and the vLLM contributors, Apache-2.0, on yangzhuxinyzx’s #1277 path.
 The fused scoring idea follows Peuqui’s #1280 and #1282 and the scorer from `philbert440/deepseek-v4.1-v100` (Apache-2.0).
 
 ### v41draft
@@ -1212,7 +1214,7 @@ Check all output bits, gathered column order and zero counters after reuse.
 Reject summing splits by arrival or computing the split count from shard width.
 
 **Credit** PLI Labs and vLLM contributors, Apache-2.0.
-The reference is yangzhuxinyzx’s 1CatAI/1Cat-vLLM #1277.
+The reference is yangzhuxinyzx’s #1277.
 DeepSeek’s DSpark is MIT.
 
 ### ds41_sparse_prefill
@@ -1280,7 +1282,7 @@ Test configuration 11 with order 0 and reject its shipped order 1 even and odd s
 Configuration 1014 refuses order 1.
 
 **Credit** PLI Labs, Apache-2.0.
-The adapter is part of the Apache-2.0 vLLM and 1CatAI engine.
+The adapter is part of the server and vLLM, both Apache-2.0.
 
 ### k3s4_blas
 
@@ -1441,7 +1443,7 @@ Reject rounding scale products to FP16.
 
 **Credit** PLI Labs, Apache-2.0.
 DeepSeek designed Engram under MIT.
-The reader follows squibloads' proposal in 1CatAI issue 1342.
+The reader follows squibloads' proposal in issue #1342.
 Q5_K comes from ggml, MIT.
 
 ### v41tail6
@@ -1531,7 +1533,7 @@ It cannot prove the GPU math.
 Compare every output word against the two operations above or decode independently from the logical codes and half statistics.
 Reject a scratch build that clears the Q5_K high bit and another that removes the Q8 sign flip.
 
-**Credit** PLI Labs and the vLLM and 1CatAI engine contributors, Apache-2.0.
+**Credit** PLI Labs and the contributors of the server and vLLM, Apache-2.0.
 GGUF from ggml contributors, MIT.
 TurboMind from OpenMMLab and Shanghai AI Laboratory, Apache-2.0.
 
@@ -1687,7 +1689,7 @@ Proposed TP4 graph replay compares mix coefficients, IDs and weight bits to sepa
 Reject including bias in the normalized weights.
 
 **Credit** PLI Labs, Apache-2.0.
-The exchange follows the 1CatAI and vLLM push protocol and mHC follows yangzhuxinyzx, Apache-2.0.
+The exchange follows the push protocol of the server and vLLM and mHC follows yangzhuxinyzx, Apache-2.0.
 Combining the sum with mHC follows an idea from potatoesndbacon, MIT.
 
 ### v41best6
@@ -2259,7 +2261,7 @@ Run racecheck on norm scratch.
 
 **Credit** PLI Labs, Apache-2.0.
 DeepSeek DSpark, MIT.
-Peuqui’s 1Cat-vLLM #2063 supplied the block FP8 tensor-core idea.
+Peuqui’s #2063 supplied the block FP8 tensor-core idea.
 
 ### v41draft5
 
@@ -2291,7 +2293,7 @@ Reject a build that exchanges the middle two bytes of each four-code group.
 
 **Credit** PLI Labs, Apache-2.0.
 DeepSeek DSpark, MIT.
-Peuqui’s 1Cat-vLLM #2063 supplied the block FP8 tensor-core idea.
+Peuqui’s #2063 supplied the block FP8 tensor-core idea.
 
 ### v41down5
 
@@ -2606,7 +2608,7 @@ Require a mismatch when `-DBREAK=1` replaces `-DBREAK=0` and swaps the last two 
 
 **Credit** PLI Labs, Apache-2.0.
 NVIDIA NCCL supplied the observed sum order.
-Peer buffers use vLLM’s custom all-reduce support through 1CatAI, with contributions from SGLang, Apache-2.0.
+Peer buffers use vLLM’s custom all-reduce support through the server, with contributions from SGLang, Apache-2.0.
 
 ### v41lean8
 
@@ -2828,7 +2830,7 @@ Try library GEMM and an ordered gather on devices without peer access.
 **Proof** Compare a whole matrix and a four-rank cancellation case with the independent references.
 Reject swapped high bits or an omitted rank.
 
-**Credit** vLLM, 1CatAI, OpenMMLab, Shanghai AI Laboratory and SGLang Team, Apache-2.0.
+**Credit** vLLM, the server's authors, OpenMMLab, Shanghai AI Laboratory and SGLang Team, Apache-2.0.
 Dennis Vertzyas and v100-skinny contributors and ggml, MIT.
 
 ### _C_stable_libtorch
@@ -2855,7 +2857,7 @@ Try compiled Torch for odd widths.
 **Proof** Compare against separate activation and multiplication at real widths.
 Reject swapping the halves.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 Individual imported operators retain the licences in engine/NOTICE.
 
 ### _C_gguf
@@ -2910,7 +2912,7 @@ Gain not measured alone.
 **Proof** Compare IDs and sums with a direct loop.
 Reject counting the last padded item.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 Marlin components by Elias Frantar, Apache-2.0.
 
 ### _sm70_sampler_C
@@ -2936,7 +2938,7 @@ Gain not measured alone.
 **Proof** Compare IDs, probabilities and next draw.
 Reject advancing the counter twice.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 
 ### _sm70_qsa_indexer_C
 
@@ -2962,7 +2964,7 @@ Gain not measured alone.
 **Proof** Compare scores at page boundaries.
 Reject a table lookup from the preceding request.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 
 ### _sm70_qsa_device_C
 
@@ -2988,7 +2990,7 @@ Gain not measured alone.
 **Proof** Compare decoded pages and attended values.
 Reject exchanging K and V.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 
 ### _sm70_router_C
 
@@ -3015,7 +3017,7 @@ Use stock selection for other shapes.
 **Proof** Check every index and Q8_1 block.
 Reject reversing a tie or dropping the last block.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 Q8_1 from ggml, MIT.
 
 ### _sm70_exact_reduce_C
@@ -3044,7 +3046,7 @@ Use ordered local sums after a collective gather otherwise.
 **Proof** Compare bits for every used code.
 Reject a wrong tree on cancellation-sensitive elements.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 
 ### _gguf_expert_cache_C
 
@@ -3070,7 +3072,7 @@ Use resident storage when it fits.
 **Proof** Replay misses and evictions and inspect every slot.
 Reject a stale ID after reuse.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 
 ### _h3_w8a16_C
 
@@ -3096,7 +3098,7 @@ Gain not measured alone.
 **Proof** Compare per-channel weights and products.
 Reject applying scales along K.
 
-**Credit** 1CatAI and vLLM contributors, Apache-2.0.
+**Credit** The server's authors and vLLM contributors, Apache-2.0.
 
 ### _h3_flashinfer_C and _h3_flashattn_C
 
@@ -3125,7 +3127,7 @@ Reject applying a causal mask.
 
 **Credit** FlashInfer community and NVIDIA, Apache-2.0.
 FlashAttention contributors, D.
-Skryabin, 1CatAI and NVIDIA CUTLASS, BSD-3-Clause for the adapted attention sources.
+Skryabin, the server's authors and NVIDIA CUTLASS, BSD-3-Clause for the adapted attention sources.
 
 ### _sm70_sparse_attention_C
 
@@ -3151,7 +3153,7 @@ Gain not measured alone.
 **Proof** Compare every live row.
 Reject admitting a masked block with a nonzero value.
 
-**Credit** 1CatAI, FlashAttention contributors, D.
+**Credit** The server's authors, FlashAttention contributors, D.
 Skryabin and NVIDIA CUTLASS, BSD-3-Clause.
 
 ### _vllm_fa2_C
@@ -3181,7 +3183,7 @@ Reject moving a sequence offset by one.
 
 **Credit** FlashAttention contributors and D.
 Skryabin, BSD-3-Clause.
-vLLM and 1CatAI integration, Apache-2.0.
+Integration by vLLM and the server's authors, Apache-2.0.
 
 ### cumem_allocator and spinloop
 
@@ -3209,7 +3211,7 @@ Use standard allocation and waiting where they satisfy the lifetime and latency 
 **Proof** Read back a live allocation across the supported mapping cycle and test both wait outcomes.
 Reject publishing a stale value or returning success on timeout.
 
-**Credit** vLLM and 1CatAI, Apache-2.0.
+**Credit** vLLM and the server's authors, Apache-2.0.
 
 ### flash_attn_v100_cuda
 
@@ -3252,7 +3254,7 @@ Reject a variant that drops the causal mask on live rows with future keys.
 
 **Credit** D.
 Skryabin and FlashAttention contributors, BSD-3-Clause.
-The vLLM and 1CatAI integration is Apache-2.0.
+The integration by vLLM and the server's authors is Apache-2.0.
 
 ### paged_kv_utils
 
