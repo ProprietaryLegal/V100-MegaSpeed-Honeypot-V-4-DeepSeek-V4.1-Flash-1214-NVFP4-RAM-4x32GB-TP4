@@ -740,13 +740,19 @@ class DeepseekV41ModelState(DefaultModelState):
             self.encoder_cache.encoder_outputs.update(
                 zip(mm_hashes, encoder_outputs, strict=True)
             )
+        prefill_lens = req_states.prefill_len.np[input_batch.idx_mapping_np]
+        computed_prefill_lens = req_states.num_computed_prefill_tokens[
+            input_batch.idx_mapping_np
+        ]
+        if not (computed_prefill_lens < prefill_lens).any():
+            return None
         mm_embeds, is_mm_embed = self.encoder_runner.gather_mm_embeddings(
             input_batch.req_ids,
             input_batch.num_tokens,
             input_batch.num_scheduled_tokens,
             input_batch.query_start_loc_np,
-            req_states.prefill_len.np[input_batch.idx_mapping_np],
-            req_states.num_computed_prefill_tokens[input_batch.idx_mapping_np],
+            prefill_lens,
+            computed_prefill_lens,
         )
         if not mm_embeds:
             return None

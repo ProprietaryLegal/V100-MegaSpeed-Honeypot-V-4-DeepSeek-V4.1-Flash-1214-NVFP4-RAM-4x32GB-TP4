@@ -455,3 +455,31 @@ def test_outer_hf_config_split_and_multibatch_encode(tmp_path: Path, monkeypatch
     )
     assert len(out_cat) == 2 and len(out_seq) == 2
     assert torch.equal(out_cat[0], out_seq[0]) and torch.equal(out_cat[1], out_seq[1])
+
+    # TP>1 broadcast MUST use CPU Gloo group (uint8 view on CPU, never GPU NCCL device_group).
+    captured: dict[str, object] = {}
+
+    def fake_broadcast(tensor, src, group):
+        assert tensor.device.type == "cpu" and tensor.dtype == torch.uint8
+        assert src == 10 and group == "cpu_gloo_group"
+        captured["bytes"] = tensor.clone()
+
+    fake_tp = SimpleNamespace(ranks=[10, 11, 12, 13], cpu_group="cpu_gloo_group")
+    import vllm.distributed as vllm_dist
+
+    monkeypatch.setattr(vllm_dist, "get_tp_group", lambda: fake_tp)
+    monkeypatch.setattr(torch.distributed, "broadcast", fake_broadcast)
+
+    tower_r0 = DeepseekV41VisionTower(vcfg, sidecar, rank=0, tp_size=4)
+    out_r0 = tower_r0.encode_batch(p1, torch.tensor([[h1, w1]], dtype=torch.int64))
+    assert "bytes" in captured and out_r0[0].device.type == "cpu" and out_r0[0].dtype == torch.float16
+
+    def fake_recv(tensor, src, group):
+        assert tensor.device.type == "cpu" and tensor.dtype == torch.uint8
+        tensor.copy_(captured["bytes"])
+
+    monkeypatch.setattr(torch.distributed, "broadcast", fake_recv)
+    tower_r1 = DeepseekV41VisionTower(vcfg, sidecar, rank=1, tp_size=4)
+    assert tower_r1.vit is None and tower_r1.aligner is None
+    out_r1 = tower_r1.encode_batch(p1, torch.tensor([[h1, w1]], dtype=torch.int64))
+    assert torch.equal(out_r0[0], out_r1[0])

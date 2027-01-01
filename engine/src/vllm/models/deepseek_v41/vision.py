@@ -18,7 +18,8 @@ Memory & concurrency design for V100 MegaSpeed Honeypot V-4:
   * Rank 0 runs the CPU ViT on a dedicated single-worker thread pinned to free server physical cores
     (avoiding v41ram compute lanes, keeper core, and TP worker launch cores).
   * Encoded [span_tokens, 5120] FP16 span embeddings (<= 10 MiB/image) are broadcast across TP over
-    NVLink and cached on CPU RAM.
+    the CPU Gloo process group (0 bytes GPU VRAM, never initializes unused PyTorch NCCL device_group)
+    and cached in host RAM.
 - All TP ranks load the 40 tiny F32 (384,) layers.*.ffn.gate.bias_vl vectors (60 KiB total VRAM).
 """
 
@@ -525,7 +526,7 @@ class DeepseekV41VisionTower:
     """Rank-0 CPU-offloaded DeepSeek-V4.1 ViT + Aligner + Delimiter span assembler.
 
     Ranks 1..tp_size-1 hold zero ViT weight bytes and receive the encoded [T, 5120] FP16
-    span embeddings from rank 0 via a single transient NVLink TP broadcast.
+    span embeddings from rank 0 via a zero-VRAM CPU Gloo broadcast over ``tp.cpu_group``.
     """
 
     def __init__(
@@ -707,28 +708,32 @@ class DeepseekV41VisionTower:
 
         from vllm.distributed import get_tp_group
 
-        if broadcast_device is None:
-            broadcast_device = torch.device("cuda", torch.cuda.current_device())
-
+        del broadcast_device  # transport stays strictly on CPU (0 GPU VRAM, no NCCL init)
+        tp = get_tp_group()
         if self.rank == 0:
             ex = self._ensure_executor()
             spans = [
                 ex.submit(self._encode_single_cpu, p, int(h), int(w)).result()
                 for p, (h, w) in zip(per_image_patches, grids, strict=True)
             ]
-            cat_cpu = torch.cat(spans, dim=0) if len(spans) > 1 else spans[0]
-            buf = cat_cpu.to(device=broadcast_device, dtype=torch.float16).contiguous()
+            cat_cpu = (
+                torch.cat(spans, dim=0) if len(spans) > 1 else spans[0]
+            ).to(device="cpu", dtype=torch.float16).contiguous()
         else:
-            buf = torch.empty(
+            cat_cpu = torch.empty(
                 (total_span_tokens, cfg.out_dim),
                 dtype=torch.float16,
-                device=broadcast_device,
+                device="cpu",
             )
 
-        get_tp_group().broadcast(buf, src=0)
-        if self.rank != 0:
-            cat_cpu = buf.to(device="cpu").contiguous()
-        del buf
+        # Broadcast raw FP16 bytes over the already-initialized CPU Gloo group.
+        # Avoids PyTorch NCCL device_group lazy init (~600 MiB VRAM) when the
+        # card is packed to its expert/KV limit (~560 MiB headroom).
+        torch.distributed.broadcast(
+            cat_cpu.view(torch.uint8),
+            src=tp.ranks[0],
+            group=tp.cpu_group,
+        )
 
         if len(span_counts) == 1:
             return [cat_cpu]
