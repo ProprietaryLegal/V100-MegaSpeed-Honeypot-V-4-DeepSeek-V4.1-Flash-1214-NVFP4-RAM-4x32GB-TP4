@@ -70,7 +70,7 @@ def test_vision_converter_roundtrip_and_loader(tmp_path: Path) -> None:
     sys.path.insert(0, str(ROOT / "convert"))
     import vision as conv_vision  # type: ignore[import-not-found]
 
-    expected = conv_vision.expected_tensors()
+    expected = conv_vision.wanted()
     assert len(expected) == 309
     assert sum(1 for k in expected if k.startswith("vision.blocks.")) == 32 * 8
     assert sum(1 for k in expected if k.endswith(".ffn.gate.bias_vl")) == 43
@@ -259,13 +259,14 @@ def test_v41_multi_seq_mm_prefix_and_sweep_guards() -> None:
         )
 
     base_tokens = [0, 1, 2, 3] + [129264] * 10 + [10, 11, 12, 13, 14, 15]
-    req_a = make_req("a", base_tokens, [(4, 10, "hash_carrots")], computed=len(base_tokens))
+    req_a = make_req("a", base_tokens, [(4, 10, "hash_carrots")], computed=0)
     req_a2 = make_req("a2", base_tokens + [20, 21], [(4, 10, "hash_carrots")])
     req_b = make_req("b", base_tokens + [20, 21], [(4, 10, "hash_corn")])
 
     table = V41SlotTable(num_slots=2, ring_reach=64, record_sessions=True, snapshot_hits=True)
     slot = table.assign(req_a)
     table.forward("a", len(base_tokens))
+    req_a.num_computed_tokens = len(base_tokens)
     table.release(req_a, record_session=True)
 
     # Identical image hash hits; different image with identical token IDs MUST NOT hit!
