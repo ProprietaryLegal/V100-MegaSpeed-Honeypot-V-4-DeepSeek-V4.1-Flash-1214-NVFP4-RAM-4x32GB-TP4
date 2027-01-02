@@ -315,8 +315,10 @@ class VisionAttention(nn.Module):
         )
         q = apply_rotary(q, cos, sin)
         k = apply_rotary(k, cos, sin)
-        o = F.scaled_dot_product_attention(
-            q.transpose(0, 1), k.transpose(0, 1), v.transpose(0, 1)
+        # With a batch in front: PyTorch's fast attention on a processor takes four dimensions only. With three it writes out
+        # all n x n weights: 3.1 s a layer in place of 0.5 at 8,910 patches on twelve cores.
+        (o,) = F.scaled_dot_product_attention(
+            q.transpose(0, 1)[None], k.transpose(0, 1)[None], v.transpose(0, 1)[None]
         )
         return self.wo(o.transpose(0, 1).reshape(n, -1))
 

@@ -50,6 +50,18 @@ def test_twelve_cores_in_four_groups_and_two_nodes(tmp_path: Path) -> None:
         told(system, set(range(24)), "18")
 
 
+def test_a_picture_gets_one_thread_of_every_core_it_may_use(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    system = machine(tmp_path, ["0-2,12-14", "3-5,15-17", "6-8,18-20", "9-11,21-23"], ["0-5,12-17", "6-11,18-23"], 12)
+    layout = cores.layout
+    monkeypatch.setattr(cores, "layout", lambda _, allowed: layout(system, allowed))
+    monkeypatch.setattr(cores.sys, "argv", ["cores.py", "auto"])
+    for allowed, wanted in ((set(range(24)), "0-11"), (set(range(24)) - {3, 9}, "0-2,4-8,10-11,15,21")):
+        monkeypatch.setattr(cores.os, "sched_getaffinity", lambda _, them=allowed: them)
+        cores.main()
+        said = dict(line.split("=", 1) for line in capsys.readouterr().out.splitlines())
+        assert sorted(cores.numbers(said["PICTURE_CPUS"])) == sorted(cores.numbers(wanted))
+
+
 def test_twenty_four_cores_in_one_node(tmp_path: Path) -> None:
     # EPYC 7402: eight groups of three. With both threads of its 16 free cores there would be 32: one each.
     groups = [f"{3 * g}-{3 * g + 2},{24 + 3 * g}-{26 + 3 * g}" for g in range(8)]

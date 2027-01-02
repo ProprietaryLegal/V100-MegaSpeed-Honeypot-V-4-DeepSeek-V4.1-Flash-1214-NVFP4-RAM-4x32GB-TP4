@@ -40,7 +40,8 @@ mkdir -p "$run"
 bash "$ROOT/scripts/ram.sh" load
 bash "$ROOT/scripts/ram.sh" begin "$cards"
 words=$("$PY" -I "$ROOT/scripts/cores.py" "$RAM_THREADS" "$cards") || exit 1
-eval "$words"  # SERVER_CPUS: the program computes on the other cores
+eval "$words"  # SERVER_CPUS: the program computes on the other cores; PICTURE_CPUS: all of them, for a picture
+export PICTURE_CPUS
 
 printf '%s\n' "$text" > "$run/serve.yaml"; printf '%s\n' "$made_of" > "$run/made-of"
 

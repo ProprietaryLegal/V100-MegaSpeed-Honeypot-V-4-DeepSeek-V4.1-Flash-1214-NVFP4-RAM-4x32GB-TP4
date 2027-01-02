@@ -13,6 +13,7 @@ VLLM_V41_RAM_DRAFT_EXPERTS=$ROOT/config/draft-experts.json  # which of the draft
 VLLM_V41_DENSE8=$MODEL_DIR/DeepSeek-V4.1-Flash-1214-dense8.safetensors
 if [ -f "$MODEL_DIR/DeepSeek-V4.1-Flash-1214-vision.safetensors" ]; then
   VLLM_V41_VISION=$MODEL_DIR/DeepSeek-V4.1-Flash-1214-vision.safetensors
+  VLLM_V41_VISION_CPUS=${PICTURE_CPUS:-}  # scripts/start.sh has it from scripts/cores.py
 fi
 VLLM_V41K_LIB=$BUILD_DIR/bench/v41k/build/v41k.so
 VLLM_V41_INDEX_TILED_LIB=$BUILD_DIR/bench/v41idx/build/v41idx.so

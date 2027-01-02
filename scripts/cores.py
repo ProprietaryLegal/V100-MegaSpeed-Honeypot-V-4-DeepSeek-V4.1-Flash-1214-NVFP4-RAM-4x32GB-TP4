@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cores.py THREADS [CARDS]: who works where on this machine's processor, as four NAME=value lines for scripts/start.sh and scripts/ram.sh.
+"""cores.py THREADS [CARDS]: who works where on this machine's processor, as NAME=value lines for scripts/start.sh and scripts/ram.sh.
 
 THREADS is auto or a number, CARDS the four card numbers of scripts/cards.py. Only physical cores count, and only those this shell may use.
   The server gets four cores with both their threads: its four workers, one a card, launch from one each. They are the last cores of groups of
@@ -16,6 +16,8 @@ SERVER_CPUS   where the server may run
 KEEPER_CPU    where the program's light thread stays that chooses the experts for the cards: beside the server's launches, never beside a
               computing thread. Empty when the server's cores have no thread to spare: then Linux puts it somewhere
 BOX_NODE      the memory node next to the cards (0 when none are named)
+PICTURE_CPUS  where a picture is read: one thread of every core. The server's step waits for the picture, so nobody launches and no expert is computed
+              meanwhile, and the computing threads sleep after five seconds without work
 """
 import os
 import re
@@ -134,6 +136,7 @@ def main() -> None:
     print(f"SERVER_CPUS={listed(sorted(set().union(*(threads[c] for c in server))))}")
     print(f"KEEPER_CPU={'' if (cpu := spare(server, threads)) is None else cpu}")
     print(f"BOX_NODE={beside(cards[0], Path('/sys/bus/pci/devices')) if cards else 0}")
+    print(f"PICTURE_CPUS={listed(sorted(threads))}")
 
 
 if __name__ == "__main__":

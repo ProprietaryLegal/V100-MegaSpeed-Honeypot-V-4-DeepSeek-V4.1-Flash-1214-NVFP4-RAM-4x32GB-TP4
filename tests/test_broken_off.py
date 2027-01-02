@@ -15,7 +15,7 @@ def program(path: Path, text: str) -> None:
     path.chmod(0o755)
 
 
-@pytest.mark.parametrize(("lost", "made"), [("", set()), ("engram.bin", {"engram.py"}), ("experts/L39-r3-hot.bin", {"experts.py"})])
+@pytest.mark.parametrize(("lost", "made"), [("", set()), ("engram.bin", {"engram.py"}), ("experts/L39-r3-hot.bin", {"experts.py"}), ("DeepSeek-V4.1-Flash-1214-vision.safetensors", {"vision.py"})])
 def test_a_list_alone_is_no_model(tmp_path: Path, lost: str, made: set[str]) -> None:
     (tmp_path / "convert").mkdir()
     (tmp_path / "scripts").mkdir()
@@ -32,7 +32,7 @@ def test_a_list_alone_is_no_model(tmp_path: Path, lost: str, made: set[str]) -> 
             (checkpoint / line.split()[3]).touch()
             (checkpoint / (line.split()[3] + ".ok")).touch()
     large = ["engram.bin", *(f"experts/L{layer:02d}-r{card}-hot.bin" for layer in range(40) for card in range(4))]
-    for name in ["dense.gguf", "DeepSeek-V4.1-Flash-1214-dense8.safetensors", "engram.json", "experts/manifest.json", *large]:
+    for name in ["dense.gguf", "DeepSeek-V4.1-Flash-1214-dense8.safetensors", "DeepSeek-V4.1-Flash-1214-vision.safetensors", "engram.json", "experts/manifest.json", *large]:
         if name != lost:
             (model / name).touch()
     # The converters and the programs of the machine it asks for: here only which converter was called matters.

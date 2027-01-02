@@ -281,6 +281,10 @@ class Scheduler(SchedulerInterface):
         self.max_num_encoder_input_tokens = (
             mm_budget.encoder_compute_budget if mm_budget else 0
         )
+        if mm_budget and envs.VLLM_V41_VISION:
+            # The processor reads the pictures inside the step, and every chat waits for it: no more rows a step than one
+            # picture can have. Between two large pictures the other chats go on, and no step nears its time limit.
+            self.max_num_encoder_input_tokens = max(mm_budget.mm_max_toks_per_item.values())
         encoder_cache_size = mm_budget.encoder_cache_size if mm_budget else 0
         self.encoder_cache_manager = (
             EncoderDecoderCacheManager(cache_size=encoder_cache_size)
