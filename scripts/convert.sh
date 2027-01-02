@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# convert.sh: turn the checkpoint into the files the server reads, 421 GB in MODEL_DIR. No card is used, no value is rounded in the experts.
+# convert.sh: turn the checkpoint into the files the server reads, 422 GB in MODEL_DIR. No card is used, no value is rounded in the experts.
 # About an hour with 20 processor cores. A finished part is not made again. Afterwards CHECKPOINT_DIR can be deleted.
 source "$(dirname "$0")/common.sh"
 need_commands git gcc-14 g++-14 nproc flock

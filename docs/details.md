@@ -1,6 +1,6 @@
 # V-4 in detail: DeepSeek V4.1 Flash on four V100s and memory
 
-[Back to the front page](../README.md) · [Run it](#run-it) · [Speed](#speed) · [How far from the original](#how-far-from-the-original) · [How it works](#how-it-works) · [What it needs](#what-it-needs) · [What is in this repository](#what-is-in-this-repository) · [Limits](#limits)
+[Back to the front page](../README.md) · [Run it](#run-it) · [Speed](#speed) · [Pictures](#pictures) · [How far from the original](#how-far-from-the-original) · [How it works](#how-it-works) · [What it needs](#what-it-needs) · [What is in this repository](#what-is-in-this-repository) · [Limits](#limits)
 
 The number is the number of cards: V-4, [V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4), [V-8 FP](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4) (eight cards and memory, every expert in full), [V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4). Until December 28, 2026 this build was called **Volta 4X AmPLIfy**. Old links lead here, on Hugging Face too.
 
@@ -28,7 +28,7 @@ scripts/install.sh      # check, compiler, engine, model, start, smoke test
 
 You need four V100-SXM2 32 GB on one NVLink board, 308 GiB of memory (411 is better), eight processor cores with AVX2 (twelve were measured), an NVIDIA driver
 from 550 to 580 and about 455 GB on an SSD, best an NVMe ([what it needs](#what-it-needs)). The scripts fetch the rest from its publishers, with fixed versions and checksums:
-NVIDIA's compiler, the Python packages and the converted model (421 GB, from [our page](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4)).
+NVIDIA's compiler, the Python packages and the converted model (422 GB, from [our page](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4)).
 They build the engine, its kernel libraries and the program that computes experts on the processor. `scripts/install.sh --convert` makes the same files, byte for byte, from the
 original checkpoint instead; that takes 429 GB more. Each step alone, the settings and what to do when something fails: [RUNNING.md](../RUNNING.md).
 
@@ -108,6 +108,23 @@ Conditions: 4 x Tesla V100-SXM2-32GB at 200 W, memory clock 1053 MHz; AMD Ryzen 
 
 More tables (writing beside a long read, memory, misses at every length): [docs/speed.md](speed.md).
 
+## Pictures
+
+Send them the way the OpenAI or the Anthropic API defines it, up to 16 a request. [jkyamog](https://github.com/jkyamog) wrote this part ([#3](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/pull/3)). DeepSeek's own picture reader runs on the
+processor: it takes no card memory, and no expert leaves the cards for it. That makes pictures slow, and while one is read, every chat waits:
+
+| A picture of | First word after |
+|---|---:|
+| about 200 tokens (640 x 480) | 8 s |
+| 350 to 500 tokens | 11 to 18 s |
+| about 1,000 tokens (1,260 x 1,386; larger ones are scaled down to this) | 35 to 58 s |
+| the next question about a picture in the same chat | 0.3 to 0.7 s |
+
+Of several pictures, one large one is read at a time, and the other chats write in between: beside 16 pictures in one request the longest pause in another answer was 22 seconds.
+
+It answered 44 of 45 questions about photos, scanned pages, tables, forms, charts, screenshots, small print and several pictures at once, and all nine follow-up questions. The miss was a headline in an old newspaper advertisement. A broken
+picture is refused with an error. Video is not read. Measured on January 2, 2027, temperature 0, thinking off, on the twelve cores of a Threadripper PRO 3945WX.
+
 ## How far from the original
 
 <!-- quality:begin -->
@@ -143,7 +160,7 @@ One page with the numbers behind each choice: [docs/design.md](design.md). What 
 - **A processor with AVX2, FMA and F16C, and fast memory.** An expert that is not on the cards is 18.2 MB to read. How fast the memory gives them to the cores sets the speed of writing more than anything else in the host:
   [other machines](other-machines.md).
 - **An NVIDIA driver from 550 to 580.** 580 is the last series for the V100. Compiler and Python packages come with the scripts.
-- **Drive**: an SSD, best an NVMe, with 30 GB for the build and 421 GB for the converted model; with `--convert` 429 GB more for the checkpoint until it is converted, on any drive.
+- **Drive**: an SSD, best an NVMe, with 30 GB for the build and 422 GB for the converted model; with `--convert` 429 GB more for the checkpoint until it is converted, on any drive.
 
 ## What is in this repository
 
@@ -158,6 +175,7 @@ One page with the numbers behind each choice: [docs/design.md](design.md). What 
 ## Limits
 
 - Three chats at once. A fourth waits for a free slot.
+- While a picture is read, every chat waits, up to a minute for a large one ([pictures](#pictures)).
 - Speed depends on the text: code drafts well, prose less. A new subject writes more slowly at first, until its experts are on the cards.
 - The first start reads 289 GB of experts into memory. They stay there when the server stops, so the next start is quick; `scripts/stop.sh --all` frees the memory.
 - A bare "Hi" or "Hello" without a system prompt is now and then answered in Chinese (5 of 300 with random seeds). That is the model, not the installation.

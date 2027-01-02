@@ -9,6 +9,7 @@ Contents:
 - 3 F32 drafter VL routing bias tensors from model-00044..00046 (mtp.0..2.ffn.gate.bias_vl)
 
 Nothing is quantized or rounded. Every tensor is checked for exact dtype, shape, and finiteness; its sha256 stands in __metadata__.
+OUT must have the sha256 in config/converted.sha256.
 """
 import hashlib
 import json
@@ -19,7 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from checkpoint import Checkpoint, sha256
+from checkpoint import Checkpoint, pinned, sha256
 
 LAYERS = 40
 VISION_LAYERS = 32
@@ -126,9 +127,11 @@ def main() -> None:
         f.write(final_header)
         f.flush()
         os.fsync(f.fileno())
-    digest = sha256(part)
+    want, got = pinned("converted.sha256")[out.name], sha256(part)
+    if got != want:
+        sys.exit(f"vision.py: sha256 {got} is not the {want} of config/converted.sha256; the file is kept as {part}")
     part.rename(out)
-    print(f"vision: {len(digests)} tensors, {out.stat().st_size} bytes, sha256={digest}")
+    print(f"vision: {len(digests)} tensors, equal to config/converted.sha256")
 
 
 if __name__ == "__main__":

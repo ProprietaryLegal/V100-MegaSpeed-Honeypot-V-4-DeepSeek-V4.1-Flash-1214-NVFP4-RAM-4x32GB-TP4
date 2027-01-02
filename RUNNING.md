@@ -25,9 +25,9 @@ scripts/install.sh                                     # every step below, one a
 | `scripts/check.sh` | says what this machine has and what is missing: programs, driver, cards and their NVLink board, processor, memory, drive. Changes nothing | |
 | `scripts/toolchain.sh` | NVIDIA's compiler, CUDA 12.8, 12.6 and 12.4, from NVIDIA's archives into the build folder. No root | 1.9 GB download |
 | `scripts/build.sh` | the Python environment (every package by hash), the engine from [`engine/src`](engine/src), the processor's program `v41ram`, the kernel libraries | 5 GB download, 4 GB of memory for each of `JOBS` compilers, no card |
-| `scripts/model.sh` | the converted model from [our page](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4), every file checked against `config/model.txt` | 421 GB download, no card |
+| `scripts/model.sh` | the converted model from [our page](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4), every file checked against `config/model.txt` | 422 GB download, no card |
 | or `scripts/weights.sh` | the checkpoint, [LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) at `cfb4d6fa`, every file checked | 429 GB download |
-| and `scripts/convert.sh` | the same files made from it, each checked against the sha256 of the file this build serves | 421 GB, no card |
+| and `scripts/convert.sh` | the same files made from it, each checked against the sha256 of the file this build serves | 422 GB, no card |
 | `scripts/ram.sh load` | reads all experts into memory and checks each file again; they stay there | 260 GiB in `/dev/shm` |
 | `scripts/ram.sh check` | plays the four cards: does this processor compute experts rightly, and how long does one take? About a minute | no card |
 | `scripts/start.sh` | starts the processor's program and the server and waits until it answers (loads the experts if they are not in memory); if it was started before, only waits. Ctrl-C while it loads ends it | four free cards |
@@ -53,7 +53,7 @@ Each script stops with one plain line if something it needs is missing. `scripts
 
   It is a limit, not a reservation: memory is used only when something lies there. In a Docker container: `--shm-size=280g --cap-add SYS_NICE`; without the second the program may not choose in which half of the memory an expert lies, and says so.
 - **Processor**: AVX2, FMA and F16C (Intel from 2013, AMD from 2017), eight cores or more, hyper-threads not counted: four drive the cards, the others compute experts. More on that: [docs/other-machines.md](docs/other-machines.md).
-- **Drive**: 30 GB for the build, 421 GB for the converted model. With `--convert` 429 GB more for the checkpoint, which can be deleted after the conversion. The converted model has to lie on an SSD, best an NVMe: the first start
+- **Drive**: 30 GB for the build, 422 GB for the converted model. With `--convert` 429 GB more for the checkpoint, which can be deleted after the conversion. The converted model has to lie on an SSD, best an NVMe: the first start
   reads 289 GB of it, and a prompt reads the Engram tables a row at a time. Before this fix, our server on a hard drive answered short questions and ended at the first long prompt.
   `scripts/check.sh` asks Linux what the drive is. In a virtual machine and behind some RAID controllers an SSD can pass for a hard drive: `MODEL_ON_SSD=1 scripts/install.sh` goes on.
 
@@ -62,7 +62,7 @@ Each script stops with one plain line if something it needs is missing. `scripts
 [`config/settings.env`](config/settings.env.example) holds what differs from machine to machine: folders, address, port, the cards, the memory limit of a card, the processor's threads, the
 number of compilers. The two other files are the build itself and normally stay as they are:
 
-- [`config/serve.yaml.in`](config/serve.yaml.in): one stage of four cards, three requests at once, 524,288 tokens of context each, DSpark with five guesses, thinking
+- [`config/serve.yaml.in`](config/serve.yaml.in): one stage of four cards, three requests at once, 524,288 tokens of context each, up to 16 pictures a request, DSpark with five guesses, thinking
   on unless a request says `"chat_template_kwargs": {"thinking": false}`.
 - [`config/engine.env`](config/engine.env): the engine's switches, each explained in [docs/switches.md](docs/switches.md).
 
@@ -77,7 +77,7 @@ quarter of the model. Power and clocks are yours to set; what ours were set to s
 
 ## The conversion
 
-Only with `scripts/install.sh --convert`, or for whoever wants to see how the files are made. `scripts/convert.sh` makes five things from the checkpoint and lays a sixth beside them. No value of the experts, of the Engram tables and of the 8-bit matrices is rounded (the pack's Engram tables are its
+Only with `scripts/install.sh --convert`, or for whoever wants to see how the files are made. `scripts/convert.sh` makes six things from the checkpoint and lays a seventh beside them. No value of the experts, of the Engram tables, of the 8-bit matrices and of the picture reader is rounded (the pack's Engram tables are its
 maker's 4-bit form of DeepSeek's):
 
 | File | From | How |
@@ -85,6 +85,7 @@ maker's 4-bit form of DeepSeek's):
 | `experts/` | the NVFP4 experts | [`convert/experts.py`](convert/experts.py): the same values with one power of two per 32 instead of an FP8 scale per 16; it stops at the first block that has no exact form |
 | `engram.bin` | the two Engram tables | [`convert/engram.py`](convert/engram.py): codes and scales side by side in rows of 144 bytes |
 | `DeepSeek-V4.1-Flash-1214-dense8.safetensors` | six matrices of every layer: `wq_b`, `wo_a`, `wo_b` of the attention, `w1`, `w2`, `w3` of the shared expert | [`convert/dense8.py`](convert/dense8.py): DeepSeek's own bytes, FP8 with one power of two per 32 x 32, copied; the server compares their checksums at every start |
+| `DeepSeek-V4.1-Flash-1214-vision.safetensors` | the picture reader, and what the router adds for the tokens of a picture | [`convert/vision.py`](convert/vision.py): 309 tensors, copied |
 | `dense.gguf` | every other weight | [`convert/dense.py`](convert/dense.py): Q8_0 and Q5_K by ggml's own quantizer, the rest exact. It holds the six matrices too, in 5 bits; the server passes over them |
 | `drafter/` | the DSpark drafter | [`convert/drafter.py`](convert/drafter.py): its shards as they are, with a configuration of their own |
 | `coarse-head/` | a table of 55 MB that `scripts/weights.sh` fetches from our model page | as it is. It ranks the words of a guess, and only the leaders get their exact score from the drafter's output head. It was made from that head and public texts, and changes how many guesses are kept, not the probabilities of the text. Not used since 2026-12-29: the extra rounds cost more time than it saved ([CHANGELOG](CHANGELOG.md)) |

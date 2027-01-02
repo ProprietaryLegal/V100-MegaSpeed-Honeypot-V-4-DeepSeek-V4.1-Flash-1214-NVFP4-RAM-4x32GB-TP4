@@ -106,6 +106,7 @@ FILES = """
 | `RAM_DIR`, `CARD_LIMIT_MIB` | the folder of the experts in memory and the limit of a card, from `config/settings.env` |
 | `RAM_DRAFT_EXPERTS` | [`config/draft-experts.json`](../config/draft-experts.json): the 288 of the drafter's 384 experts that the cards keep. 82 public texts of four kinds (agents' tool work, reasoning, dialogue, plain text) used 287 of the 384, and all of these are among them; the others' memory holds experts of the model. The answer: guesses only. |
 | `DENSE8` | `DeepSeek-V4.1-Flash-1214-dense8.safetensors` of the converted model: DeepSeek's own FP8 bytes of six matrices in every layer (`wq_b`, `wo_a` and `wo_b` of the attention, the three of the shared expert), which the cards multiply in place of the 5-bit ones in `dense.gguf`. What the switches above say of these six in Q5_K does nothing then: `DOWN_Q5`, `DOWN_WIDE`, `LEAN6`, `SHARED6`, `QB6`, `QB6_XOR`, `WOA6`, `WOB6`, `WOB6_XOR`, `PREFILL_WOA_BATCHED`, `PROMPT_UNPACK`, the `WO_A_...` ones, and what the `_BLAS` ones say of them. The answer: other numbers behind it, DeepSeek's own. |
+| `VISION`, `VISION_CPUS` | `DeepSeek-V4.1-Flash-1214-vision.safetensors` of the converted model: the picture reader, which runs on the processor, and the processor threads it may use: one of every core, for the server's step waits until the picture is read (`scripts/cores.py`). Without the file the server takes text only. The answer to text: the same. |
 """
 
 

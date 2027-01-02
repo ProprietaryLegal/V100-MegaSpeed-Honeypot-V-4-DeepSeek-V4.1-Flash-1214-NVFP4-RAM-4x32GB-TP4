@@ -7,7 +7,7 @@ misdescribed anyone's contribution, open an issue and it will be corrected.
 ## Model and weights
 
 - **DeepSeek** ([deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) @ `8108c1f4`, MIT): the model, its MXFP4 experts and FP8 dense matrices, the DSpark drafter, the Engram design, the shortlist rule of the later index layers
-  (`VLLM_V41_INDEX_BLOCKS`; idea), and the reference encoder, carried in the engine as `vllm/third_party/deepseek_v41`.
+  (`VLLM_V41_INDEX_BLOCKS`; idea), the reference encoder, carried in the engine as `vllm/third_party/deepseek_v41`, and the picture reader, whose arithmetic `vllm/models/deepseek_v41/vision.py` follows.
 - **LibertAIDAI** ([LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4) @ `cfb4d6fa`): the NVFP4 pack from which every weight here is converted or copied, with its 4-bit Engram tables.
 - **ggml** (in [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) @ `1acee6bf`, MIT): its quantizer makes the dense GGUF; fetched and built by `scripts/convert.sh`.
 - **ISTA-DASLab** ([DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) @ `ad1e8991`, MIT): the tensor names, shapes and types and four integer Engram tables that the
@@ -15,6 +15,7 @@ misdescribed anyone's contribution, open an issue and it will be corrected.
 
 ## Engine and kernels
 
+- **jkyamog** ([#3](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/pull/3)): pictures. DeepSeek's picture reader on the processor, its converter, the way of a picture's tokens through the router, several pictures a request, and the tests.
 - **1CatAI** ([1CatAI/1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), Apache-2.0; since December 2026 the project's repository is named 1CatRT): the SM70 vLLM fork this engine is a copy of, from before 2026-12-20.
   - **yangzhuxinyzx**: [#1277](https://github.com/1CatAI/1CatRT/pull/1277), DeepSeek-V4.1-Flash on four V100: the package this engine's V4.1 path descends from (its cuts into stages follow our own
     [#1031](https://github.com/1CatAI/1CatRT/pull/1031)); [#1295](https://github.com/1CatAI/1CatRT/pull/1295) on the size of prompt blocks; [#1588](https://github.com/1CatAI/1CatRT/pull/1588), whose

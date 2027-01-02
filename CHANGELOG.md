@@ -1,5 +1,14 @@
 # Changes
 
+## 2027-01-02 · Pictures, by jkyamog
+
+The server reads pictures, up to 16 a request, over the OpenAI and the Anthropic API. [jkyamog](https://github.com/jkyamog) wrote it ([#3](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/pull/3)). DeepSeek's own picture reader runs on the
+processor, so it takes no card memory, and text is as fast as before. On top of it the reader now uses every core and a faster way through its attention: on twelve cores the largest picture takes 34 seconds to read instead of 118.
+
+It got 44 of 45 questions about pictures right. The first word about a large picture comes after 35 to 58 seconds, and the other chats wait meanwhile: [what it reads, and how fast](docs/details.md#pictures).
+
+To pick it up: `git pull`, `scripts/stop.sh`, then `scripts/install.sh`. It downloads one more file, 1 GB.
+
 ## 2027-01-01 · A shorter front page
 
 The front page says what the build is, how to run it and how fast it is. Everything else of it, in the same words, is in [docs/details.md](docs/details.md). `tools/speed_tables.py` writes its tables there. The server, its kernels and the scripts are the ones of December 30.

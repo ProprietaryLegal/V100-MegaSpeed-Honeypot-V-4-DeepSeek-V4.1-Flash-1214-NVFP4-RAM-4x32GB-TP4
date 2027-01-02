@@ -4,7 +4,7 @@
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
-DeepSeek-V4.1-Flash-1214 on one board of four used Tesla V100s, with no expert left out and none quantized further. The 15,360 routed experts take 260 GiB at the 4 bits DeepSeek published, twice what four cards hold. So the computer's memory keeps them all and the cards two fifths of them, those the chat asks for; the processor computes the others. Three chats of up to 524,288 tokens, DeepSeek's drafter, the OpenAI and Anthropic APIs.
+DeepSeek-V4.1-Flash-1214 on one board of four used Tesla V100s, with no expert left out and none quantized further. The 15,360 routed experts take 260 GiB at the 4 bits DeepSeek published, twice what four cards hold. So the computer's memory keeps them all and the cards two fifths of them, those the chat asks for; the processor computes the others. Three chats of up to 524,288 tokens, pictures, DeepSeek's drafter, the OpenAI and Anthropic APIs.
 
 ## Run it
 
@@ -16,7 +16,7 @@ sudo apt-get install -y $(cat config/apt-packages.txt)
 scripts/install.sh      # check, compiler, server, model, start, smoke test
 ```
 
-It builds the server with its kernels, downloads the converted model (421 GB), checks every file, starts and asks itself six questions.
+It builds the server with its kernels, downloads the converted model (422 GB), checks every file, starts and asks itself six questions.
 
 <a id="what-it-needs"></a>You need four V100-SXM2 32 GB on one NVLink board, 308 GiB of memory (411 is better), a processor with AVX2 and eight cores or more, 455 GB on an SSD, best an NVMe, and an NVIDIA driver from 550 to 580. [All it needs](docs/details.md#what-it-needs) · [Each step, settings, and what to do when something fails](RUNNING.md)
 
@@ -35,7 +35,8 @@ Tokens a second, one chat, temperature 0, 200 W a card, December 26, 2026. In a 
 
 ## Good to know
 
-- **Installed before December 30, 2026?** Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh`: a long prompt could stop the server when the drive was slow.
+- **Installed before January 2, 2027?** Run `git pull`, `scripts/stop.sh`, then `scripts/install.sh`. It brings pictures (1 GB more) and the fix of December 30: a long prompt could stop the server when the drive was slow.
+- **Pictures** are read on the processor, up to 16 a request. The first word about a large one comes after 35 to 58 s, and other chats wait meanwhile; the next question about it takes half a second. [More](docs/details.md#pictures).
 - Chats at once share the speed of one and write in turns, so an answer can pause for seconds.
 - The first start reads 289 GB of experts into memory. They stay there until `scripts/stop.sh --all`.
 - A bare "Hi" without a system prompt is now and then answered in Chinese, a habit of the model.
